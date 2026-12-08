@@ -72,3 +72,119 @@ svg.i{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-
 .emopick{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.emopick button{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:8px;width:32px;height:32px;display:grid;place-items:center}.emopick button.sel{background:var(--green);color:#fff}
 dialog{max-height:90vh;overflow:auto;border-radius:18px}.toast{background:#26212e}.toast.show{pointer-events:auto}.undo{margin-left:8px;border:0;background:#fff;color:var(--green);border-radius:7px;padding:2px 10px;font-weight:700}
 .auth{display:flex;flex-direction:column;gap:12px}.auth h1{font-size:28px}.auth label{display:grid;gap:5px;font-size:11px;color:var(--muted);font-weight:600}.linkbtn{border:0;background:none;color:var(--green);font-weight:600;font-size:12px}.btn:disabled{opacity:.5}#passDialog{width:min(380px,92vw)}
+
+/* ===== theme switcher button ===== */
+.theme-toggle{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;transition:.15s}
+.theme-toggle:hover{border-color:var(--green2);color:var(--green)}
+.theme-toggle svg.i{width:17px;height:17px;grid-area:1/1}
+.theme-toggle .ti-sun{display:none}
+html[data-theme="dark"] .theme-toggle .ti-sun{display:block}
+html[data-theme="dark"] .theme-toggle .ti-moon{display:none}
+.login{position:relative}
+.theme-toggle.floating{position:absolute;top:16px;right:16px;z-index:5}
+html,body,.panel,.stat,.pill,.input,.btn,.trow,.person,.ucard,.dream,.post,.src,.day,.kcol,.kcard,.tcol,.amb,dialog{transition:background-color .2s,border-color .2s,color .2s}
+
+/* ===== dark theme ===== */
+html[data-theme="dark"]{color-scheme:dark;
+--bg:#141218;--card:#1d1a23;--ink:#ece9f1;--muted:#a39fae;--line:#2f2b39;
+--green:#b996dc;--green2:#a37ccb;--sage:#2a2236;--mint:#35294a;
+--rose:#e48aa2;--rose-bg:#3a2229;--lilac:#b7a3e3;--lilac-bg:#2b2540;
+--peach:#e59a6c;--peach-bg:#3a2a20;--sky:#7fb0e6;--sky-bg:#1f2f45;
+--gold:#d9b455;--gold-bg:#372f1a;--shadow:0 1px 2px #0006}
+html[data-theme="dark"] .c-green{--cf:#e8a2d4;--cb:#3a2237}
+html[data-theme="dark"] .c-rose{--cf:#f0a3b7;--cb:#3b2229}
+html[data-theme="dark"] .c-lilac{--cf:#bca9e8;--cb:#2c2641}
+html[data-theme="dark"] .c-peach{--cf:#efae86;--cb:#3b2a1f}
+html[data-theme="dark"] .c-sky{--cf:#8fbbea;--cb:#1f3046}
+html[data-theme="dark"] .c-gold{--cf:#e3c06e;--cb:#38301a}
+html[data-theme="dark"] .c-gray{--cf:#b7b2bb;--cb:#2a2730}
+
+/* page + login */
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .login{background:radial-gradient(circle at 15% 10%,#2c1f40,transparent 45%),radial-gradient(circle at 90% 90%,#3a1f2e,transparent 45%),linear-gradient(160deg,#16121c,#1b1524)}
+html[data-theme="dark"] .login-card{box-shadow:0 30px 80px #0008}
+html[data-theme="dark"] .hint code{background:#ffffff14}
+html[data-theme="dark"] .err{color:#f0a3b7}
+
+/* shell, nav, buttons */
+html[data-theme="dark"] .pill{color:#c9c3d1}
+html[data-theme="dark"] .avatar{background:linear-gradient(135deg,#4a2c44,#33294a);color:#e8d5f7}
+html[data-theme="dark"] .nav-label,html[data-theme="dark"] .footer,html[data-theme="dark"] .sf{color:#8b8696}
+html[data-theme="dark"] .nav button{color:#b4aebf}
+html[data-theme="dark"] .nav button:hover{background:#26212f;color:var(--ink)}
+html[data-theme="dark"] .nav button.active{background:#6b4590;color:#fff}
+html[data-theme="dark"] .nav-count{background:#2c2736;color:#b4aebf}
+html[data-theme="dark"] .side-note{color:#c9c3d1}
+html[data-theme="dark"] .btn{color:#d9d4e0}
+html[data-theme="dark"] .btn:hover{border-color:#4b4458}
+html[data-theme="dark"] .btn.primary{background:#6b4590;border-color:#6b4590;color:#fff}
+html[data-theme="dark"] .btn.primary:hover{background:#7b52a3}
+html[data-theme="dark"] .btn.rose{background:#b44f69;border-color:#b44f69}
+html[data-theme="dark"] .btn.light{background:#f3eaf9;color:#4b3064;border-color:#f3eaf9}
+html[data-theme="dark"] .linkbtn{color:var(--green)}
+
+/* hero banners stay deep purple, a touch darker */
+html[data-theme="dark"] .hero{background:#3a2552}
+html[data-theme="dark"] .banner{background:#2f2648}
+html[data-theme="dark"] .login-art{background:#3a2552}
+
+/* tabs, rows, progress */
+html[data-theme="dark"] .tabs{background:#25202e}
+html[data-theme="dark"] .tab{color:#a8a2b3}
+html[data-theme="dark"] .tab.active{background:#34293f;color:#e7d6f6;box-shadow:none}
+html[data-theme="dark"] .row,html[data-theme="dark"] .agenda{border-bottom-color:var(--line)}
+html[data-theme="dark"] .progress,html[data-theme="dark"] .cbt{background:#2a2633}
+html[data-theme="dark"] .x{color:#8b8696}
+html[data-theme="dark"] .x:hover{color:var(--rose)}
+html[data-theme="dark"] .prompt{border-left-color:#5a4575;color:#bfb2cf}
+html[data-theme="dark"] .rq label,html[data-theme="dark"] .group-h,html[data-theme="dark"] .catbar span:first-child{color:#c9c3d1}
+
+/* forms */
+html[data-theme="dark"] .input{background:#17141d;border:1px solid #3a3446;color:var(--ink)}
+html[data-theme="dark"] .input::placeholder{color:#7c778a}
+html[data-theme="dark"] .input:focus{border-color:#a37ccb;box-shadow:0 0 0 3px #a37ccb33}
+html[data-theme="dark"] .tform,html[data-theme="dark"] .composer,html[data-theme="dark"] .kcol,html[data-theme="dark"] .tcol,html[data-theme="dark"] .moodlog div{background:#211d29}
+html[data-theme="dark"] dialog{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] dialog::backdrop{background:#000a}
+
+/* tasks */
+html[data-theme="dark"] .trow{background:#201c28;border-color:var(--line);border-left-color:#4a4455}
+html[data-theme="dark"] .trow.p-high{border-left-color:var(--rose)}
+html[data-theme="dark"] .trow.p-medium{border-left-color:#e8a57b}
+html[data-theme="dark"] .trow.p-low{border-left-color:#8f72ad}
+html[data-theme="dark"] .tnote{background:#2a2432;color:#c1b8cc}
+html[data-theme="dark"] .check{border-color:#585164}
+html[data-theme="dark"] .check:checked{background:#8a63a8;border-color:#8a63a8}
+html[data-theme="dark"] .sticky{color:#e6e1ec;box-shadow:0 5px 12px #0005}
+
+/* cards */
+html[data-theme="dark"] .ucard,html[data-theme="dark"] .dream{background:linear-gradient(160deg,var(--cb),var(--card) 85%)}
+html[data-theme="dark"] .day,html[data-theme="dark"] .person,html[data-theme="dark"] .post,html[data-theme="dark"] .src,html[data-theme="dark"] .pattern,html[data-theme="dark"] .mood,html[data-theme="dark"] .kcard,html[data-theme="dark"] .amb{background:#201c28;border-color:var(--line)}
+html[data-theme="dark"] .day.today{background:#6b4590;border-color:#6b4590;color:#fff}
+html[data-theme="dark"] .post p{color:#c9c3d1}
+html[data-theme="dark"] .amb label{color:#c1b8cc}
+html[data-theme="dark"] .chan:hover{background:#26212f}
+html[data-theme="dark"] .src:hover{border-color:#6b4f8a}
+html[data-theme="dark"] .pattern.active{background:var(--sage);border-color:var(--green2)}
+html[data-theme="dark"] .mood small{color:#a8a2b3}
+html[data-theme="dark"] .mood.sel,html[data-theme="dark"] .mood:hover{background:#6b4590;border-color:#6b4590}
+html[data-theme="dark"] .mood.sel small,html[data-theme="dark"] .mood:hover small{color:#fff}
+html[data-theme="dark"] .emopick button{background:#201c28;color:var(--green)}
+html[data-theme="dark"] .emopick button.sel{background:#6b4590;color:#fff}
+html[data-theme="dark"] .x[data-edit]{color:var(--green2)}
+
+/* mind */
+html[data-theme="dark"] .bloom-stage{background:radial-gradient(circle,#2a2238,#211b2e 60%,#2b1d27)}
+html[data-theme="dark"] .bloom-wrap:before{border-color:#4a3d63}
+html[data-theme="dark"] .bloom i{mix-blend-mode:normal;opacity:.75}
+html[data-theme="dark"] .bloom b{background:#e9b0c6}
+html[data-theme="dark"] .affirm{background:linear-gradient(135deg,#3a2229,#2b2540);color:#f1d9e6}
+html[data-theme="dark"] .timer-big,html[data-theme="dark"] .pmr-state,html[data-theme="dark"] .br-label{color:var(--green)}
+
+/* charts */
+html[data-theme="dark"] .cl{fill:#a39fae}
+html[data-theme="dark"] .cv{fill:#ece9f1}
+html[data-theme="dark"] .cg{stroke:#2f2b39}
+
+/* toast / undo */
+html[data-theme="dark"] .toast{background:#35293f}
