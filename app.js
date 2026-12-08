@@ -1,4 +1,10 @@
 (()=>{'use strict';
+/* ---------- discourage right-click / dev-tools shortcuts (deterrent only; real security is server-side) ---------- */
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ const k=(e.key||'').toLowerCase(),mod=e.ctrlKey||e.metaKey;
+ if(e.key==='F12'||(mod&&e.shiftKey&&['i','j','c','k'].includes(k))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))||(mod&&k==='u')){e.preventDefault();e.stopPropagation()}
+},true);
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const xmlText=SEED_XML;
@@ -451,8 +457,8 @@ function render(){ensureIds();syncSel();render0();$('#whoPill').textContent=(pro
 ensureIds();
 
 /* ---------- export / reset / auth ---------- */
-$('#btnXml').onclick=()=>{const doc=document.implementation.createDocument('','studentWorkspace');const root=doc.documentElement;for(const[k,v]of Object.entries({...data,...cfg,profile})){if(Array.isArray(v)){const g=doc.createElement(k);v.forEach(it=>{const e=doc.createElement(k.replace(/s$/,'')||'item');if(typeof it==='object')for(const[a,val]of Object.entries(it))e.setAttribute(a,String(val));g.appendChild(e)});root.appendChild(g)}else if(v&&typeof v==='object'){const e=doc.createElement(k);for(const[a,val]of Object.entries(v))e.setAttribute(a,String(val));root.appendChild(e)}}const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc)],{type:'application/xml'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fieldnotes-my-data.xml';a.click();URL.revokeObjectURL(a.href);toast('Your data was downloaded.')};
-$('#btnReset').onclick=async()=>{if(!confirm('Delete everything in your planner? This cannot be undone.'))return;restore();persist();await flush();enter()};
+if($('#btnXml'))$('#btnXml').onclick=()=>{const doc=document.implementation.createDocument('','studentWorkspace');const root=doc.documentElement;for(const[k,v]of Object.entries({...data,...cfg,profile})){if(Array.isArray(v)){const g=doc.createElement(k);v.forEach(it=>{const e=doc.createElement(k.replace(/s$/,'')||'item');if(typeof it==='object')for(const[a,val]of Object.entries(it))e.setAttribute(a,String(val));g.appendChild(e)});root.appendChild(g)}else if(v&&typeof v==='object'){const e=doc.createElement(k);for(const[a,val]of Object.entries(v))e.setAttribute(a,String(val));root.appendChild(e)}}const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc)],{type:'application/xml'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fieldnotes-my-data.xml';a.click();URL.revokeObjectURL(a.href);toast('Your data was downloaded.')};
+if($('#btnReset'))$('#btnReset').onclick=async()=>{if(!confirm('Delete everything in your planner? This cannot be undone.'))return;restore();persist();await flush();enter()};
 function restore(){const p=JSON.parse(pristine),name=profile.name;for(const[t,v]of[[data,p.data],[cfg,p.cfg],[profile,p.profile]]){Object.keys(t).forEach(k=>delete t[k]);Object.assign(t,v)}profile.name=name}
 function enter(){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#todayText').textContent=new Intl.DateTimeFormat('en',{weekday:'long',day:'numeric',month:'long'}).format(today);$('#avatar').textContent=(profile.name||'F')[0].toUpperCase();render()}
 let owner='';
@@ -480,5 +486,5 @@ $('#btnPass').onclick=()=>{$('#passForm').reset();$('#passErr').textContent='';$
 $('#passClose').onclick=()=>$('#passDialog').close();
 onSubmit('#passForm',async err=>{const r=await server('changePassword',token,$('#passOld').value,$('#passNew').value);if(r.ok){$('#passDialog').close();toast('Password updated.')}else err.textContent=r.error});
 let old='';try{old=sessionStorage.getItem(AUTH)||''}catch{}
-if(old)server('resume',old).then(r=>{if(r.ok)start(old,r.session)}).catch(()=>{});
+if(old)server('resume',old).then(r=>{if(r.ok)start(old,r.session);else try{sessionStorage.removeItem(AUTH)}catch{}}).catch(()=>{});
 })();
