@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b3a78">
+<title>Fieldnotes — Food Science Student Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fcf5f9;--card:#fffdfc;--ink:#2b2a2d;--muted:#7c767c;--line:#f0e4e4;--green:#6b3f8c;--green2:#a06cc4;--sage:#f3e8fa;--mint:#ead3f3;--rose:#d9788f;--rose-bg:#fbe7ec;--lilac:#8b73b8;--lilac-bg:#efe8f8;--peach:#d9824f;--peach-bg:#fdeadd;--sky:#5f8fc7;--sky-bg:#e6f0fb;--gold:#b88d2c;--gold-bg:#fbf1d8;--shadow:0 10px 30px #5a2f4010;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'DM Sans',system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}.hidden{display:none!important}
+h1,h2,h3,p{margin-top:0}h1{font:800 clamp(26px,3vw,34px)/1.15 Manrope,sans-serif;letter-spacing:-1.1px;margin:6px 0 6px}h2{font:700 17px/1.25 Manrope,sans-serif;letter-spacing:-.3px;margin:0}h3{font:700 14px Manrope,sans-serif;margin:0 0 3px}.eyebrow{font:500 10px 'DM Mono',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}.muted{color:var(--muted)}.tiny{font-size:11px}
+/* colour tokens */
+.c-green{--cf:#9a3f86;--cb:#f9e6f3}.c-rose{--cf:#b44f69;--cb:#fbe7ec}.c-lilac{--cf:#6f58a0;--cb:#efe8f8}.c-peach{--cf:#b8662f;--cb:#fdeadd}.c-sky{--cf:#43709f;--cb:#e6f0fb}.c-gold{--cf:#8d6a17;--cb:#fbf1d8}.c-gray{--cf:#6f6a6f;--cb:#f2eeee}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:600;white-space:nowrap;background:var(--cb,#f2eeee);color:var(--cf,#6f6a6f)}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 15% 10%,#ead9f5,transparent 45%),radial-gradient(circle at 90% 90%,#f8dbe4,transparent 45%),linear-gradient(160deg,#fbf1f6,#f3e6f7)}
+.login-card{width:min(900px,100%);display:grid;grid-template-columns:1.05fr .95fr;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 30px 80px #3a2b3a1f;border:1px solid var(--line)}
+.login-art{background:linear-gradient(160deg,#6b3f8c,#a06cc4);color:#fff;padding:34px;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:430px}.login-art h2{font-size:26px;letter-spacing:-.8px;color:#fff}.login-art p{color:#f1e0f6;max-width:300px}.login-art svg{width:100%;height:auto;display:block;margin-top:14px}
+.login-form{padding:38px 34px;display:flex;flex-direction:column;justify-content:center;gap:12px}.login-form label{display:grid;gap:5px;font-size:11px;color:var(--muted);font-weight:600}.hint{background:var(--sage);color:var(--green);border-radius:14px;padding:11px 13px;font-size:12px}.hint code{font:12px 'DM Mono',monospace;background:#fff8;padding:1px 5px;border-radius:6px}.err{color:#b44f69;font-size:12px;min-height:16px}
+/* shell */
+.shell{max-width:1500px;margin:auto;padding:0 30px 40px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:14px}.brand{display:flex;align-items:center;gap:10px;font:800 20px Manrope,sans-serif;letter-spacing:-.7px}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#6b3f8c,#a06cc4);display:grid;place-items:center;font-size:18px}.brand small{display:block;font:500 9px 'DM Mono',monospace;letter-spacing:1.6px;color:var(--muted)}.topright{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:12px;color:#6b5d66}.avatar{width:34px;height:34px;background:linear-gradient(135deg,#f3c6d3,#ead9f5);border-radius:50%;display:grid;place-items:center;color:var(--green);font-weight:800}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding-top:24px}.side{position:sticky;top:12px;align-self:start}.nav-label{font:500 10px 'DM Mono',monospace;letter-spacing:1.5px;color:#a79aa2;padding:14px 11px 6px}.nav{display:grid;gap:3px}.nav button{border:0;background:transparent;color:#7a6c75;text-align:left;padding:9px 12px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:13px;transition:.15s}.nav button:hover{background:#f5ebee;color:var(--ink)}.nav button.active{background:var(--green);color:#fff;font-weight:600}.nav .ico{width:20px;text-align:center;font-size:15px}.nav-count{margin-left:auto;background:#f3e9ec;color:#7a6c75;border-radius:20px;padding:0 7px;font:11px 'DM Mono',monospace}.nav button.active .nav-count{background:#ffffff2e;color:#fff}.side-note{margin-top:20px;padding:14px;background:linear-gradient(135deg,var(--sage),var(--rose-bg));border-radius:16px;color:#5c5a5c;font-size:12px}.side-note strong{display:block;color:var(--green);margin-bottom:4px}.side-actions{display:grid;gap:6px;margin-top:12px}
+.page{display:none}.page.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:var(--card);color:#5b4f57;font-size:12px;font-weight:600;transition:.15s}.btn:hover{border-color:#cfb9c3;transform:translateY(-1px)}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.primary:hover{background:#4f2d6b}.btn.rose{background:var(--rose);color:#fff;border-color:var(--rose)}.btn.small{padding:5px 10px;font-size:11px;border-radius:9px}.btn.light{background:#fff;color:var(--green);border-color:#fff}.btn.ghost{background:#ffffff1f;color:#fff;border-color:#ffffff55}.btn.block{width:100%}
+.hero{background:linear-gradient(120deg,#6b3f8c,#8a55b0 60%,#d58fc0);border-radius:26px;padding:26px 30px;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;overflow:hidden;position:relative}.hero .eyebrow{color:#eed9f5}.hero p{color:#f3e3f6;max-width:480px;font-size:13px}.hero-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.hero-art{width:100%;max-height:210px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin:16px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}.sico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--cb);flex:0 0 38px}.sl{font-size:10.5px;color:var(--muted)}.sv{font:800 20px Manrope;letter-spacing:-.6px;line-height:1.15}.sf{font-size:9.5px;color:#9b8f97}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.9fr);gap:16px;align-items:start}.stack{display:grid;gap:16px}.mt{margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}.ph{display:flex;align-items:center;gap:12px;margin-bottom:14px}.ph>div:nth-child(2){flex:1;min-width:0}.ph p{margin:1px 0 0;font-size:11.5px;color:var(--muted)}.pico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:var(--cb,#f3e8fa);flex:0 0 40px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;padding:4px;background:#f7eff0;border-radius:14px;width:fit-content;max-width:100%}.tab{border:0;background:transparent;padding:7px 13px;border-radius:10px;font-size:12px;font-weight:600;color:#85767f}.tab.active{background:#fff;color:var(--green);box-shadow:0 2px 8px #4a2a3814}.tabpane{display:none}.tabpane.active{display:block;animation:fade .2s}
+.row{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid #f5ecec}.row:last-child{border-bottom:0;padding-bottom:0}.row:first-child{padding-top:0}.row-main{flex:1;min-width:0}.rt{font-size:12.5px;font-weight:700}.rs{font-size:11px;color:var(--muted);margin-top:2px}.datebox{width:40px;flex:0 0 40px;text-align:center;background:var(--sage);border-radius:11px;padding:5px 2px}.datebox b{display:block;font:800 15px Manrope;line-height:1.1}.datebox small{font:9px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase}.emoji-box{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:var(--cb,#f2eeee)}.x{border:0;background:none;color:#b7a9b1;font-size:18px;line-height:1;padding:0 4px}.x:hover{color:var(--rose)}
+.progress{height:7px;background:#f1e8ea;border-radius:20px;overflow:hidden;margin:8px 0 3px}.progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--green2),#e7b0d6)}.progress.rose i{background:linear-gradient(90deg,var(--rose),#f0aebf)}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:12px}.empty svg{width:70px;height:auto;display:block;margin:0 auto 6px}
+.note-box{background:var(--cb,var(--sage));color:var(--cf,var(--green));border-radius:15px;padding:13px;font-size:12px}.note-box strong{display:block;margin-bottom:3px}.prompt{border-left:3px solid #d3b6e4;padding:7px 0 7px 12px;color:#6e5a78;font-size:12px;margin:8px 0}
+/* forms */
+.input{border:1px solid #ecdfe2;border-radius:11px;background:#fffefd;padding:9px 11px;min-width:0;outline:none;width:100%}.input:focus{border-color:#b690d6;box-shadow:0 0 0 3px #eadbf6}textarea.input{resize:vertical}.form-grid{display:grid;gap:10px}.form-grid label{display:grid;gap:5px;font-size:11px;color:var(--muted);font-weight:600}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.tform{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;padding:12px;background:#faf3f4;border-radius:16px}.span2{grid-column:span 2}.span4{grid-column:1/-1}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar .input{width:auto;padding:6px 10px;font-size:12px}
+dialog{border:1px solid var(--line);border-radius:22px;padding:22px;width:min(460px,calc(100% - 28px));background:var(--card);box-shadow:0 20px 70px #0003}dialog::backdrop{background:#2a202a70}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dialog-head h2{font-size:18px}
+/* tasks */
+.trow{display:flex;gap:11px;align-items:flex-start;padding:12px;border:1px solid #f3e8ea;border-left:4px solid #d8cfd3;border-radius:14px;margin-bottom:8px;background:#fffefd}.trow.p-high{border-left-color:var(--rose)}.trow.p-medium{border-left-color:#e8a57b}.trow.p-low{border-left-color:#d3b6e4}.trow.done{opacity:.6}.trow.done .ttitle{text-decoration:line-through}.ttitle{font-weight:700;font-size:13px}.tmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.tnote{font-size:11.5px;color:#7c6a76;background:#faf1f4;border-radius:9px;padding:6px 9px;margin-top:7px}.tnotes{margin-top:6px}.tnotes summary{font-size:11px;color:var(--green);font-weight:600;cursor:pointer}.tnotes textarea{margin-top:6px}.check{appearance:none;width:19px;height:19px;border:2px solid #cfc3c8;border-radius:6px;flex:0 0 19px;margin:1px 0 0;cursor:pointer}.check:checked{background:var(--green);border-color:var(--green);position:relative}.check:checked:after{content:'';color:#fff;position:absolute;left:2px;top:-3px;font-size:13px}.group-h{font:700 12px Manrope;margin:14px 0 8px;display:flex;align-items:center;gap:8px;color:#5b4f57}.group-h:first-child{margin-top:0}
+.sticky-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.sticky{background:var(--cb);color:#4b4349;border-radius:6px 6px 16px 6px;padding:12px;font-size:12px;position:relative;box-shadow:0 5px 12px #4a2a3812;transform:rotate(-.6deg)}.sticky:nth-child(even){transform:rotate(.7deg)}.sticky b{display:block;margin-bottom:3px;color:var(--cf)}.sticky .x{position:absolute;top:4px;right:4px}
+/* units & cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px}.ucard{border-radius:20px;padding:16px;background:linear-gradient(160deg,var(--cb),#fff 85%);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.ucard .big{font-size:30px}.ucard .code{font:10px 'DM Mono',monospace;color:var(--cf)}.ucard h3{font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{text-align:center;padding:10px 3px;border:1px solid var(--line);border-radius:14px;background:#fffefd;min-height:78px}.day.today{background:var(--green);color:#fff;border-color:var(--green)}.day small{display:block;color:var(--muted);font:9px 'DM Mono',monospace;text-transform:uppercase}.day.today small{color:#eed9f5}.day b{display:block;font:800 17px Manrope;margin:3px}.dots{display:flex;justify-content:center;gap:3px}.dots i{width:5px;height:5px;border-radius:50%;background:var(--rose)}.day.today .dots i{background:#f6e0a8}
+.agenda{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #f5ecec;align-items:flex-start}.agenda:last-child{border:0;padding-bottom:0}.agenda:first-child{padding-top:0}.atime{min-width:62px;font:10px 'DM Mono',monospace;color:var(--lilac);padding-top:3px}.atype{font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}.atitle{font-size:12.5px;font-weight:700}.ameta{font-size:11px;color:var(--muted)}
+/* research */
+.rlayout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px}.chan{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:9px;border-radius:14px;margin-bottom:3px}.chan:hover{background:#faf1f4}.chan.active{background:var(--cb);border-color:var(--line)}.chan-ico{width:34px;height:34px;border-radius:11px;background:var(--cb);display:grid;place-items:center;font-size:17px}.chan b{font-size:12px;display:block}.chan small{font-size:10px;color:var(--muted)}.post{padding:13px;border:1px solid #f3e8ea;border-radius:16px;margin-bottom:9px;background:#fffefd;display:flex;gap:11px}.post p{margin:4px 0 0;font-size:12.5px;color:#4f464c}.composer{display:grid;grid-template-columns:130px 1fr;gap:8px;background:#faf3f4;border-radius:16px;padding:11px;margin-bottom:14px}.composer .span2{grid-column:1/-1}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;overflow-x:auto}.kcol{background:#faf3f4;border-radius:16px;padding:10px;min-height:150px}.kcol h4{margin:0 0 8px;font:700 11px Manrope;display:flex;justify-content:space-between}.kcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:7px;font-size:11.5px}.kcard b{display:block;margin-bottom:3px}.kmove{display:flex;justify-content:space-between;margin-top:6px}
+.srcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px}.src{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:#fffefd;transition:.15s}.src:hover{border-color:#d3b6e4;transform:translateY(-2px)}.src b{font-size:12.5px;display:block}.src span{font-size:11px;color:var(--muted)}
+.rq{display:grid;gap:10px}.rq label{display:grid;gap:4px;font-size:11px;font-weight:700;color:#5b4f57}
+/* mind */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:center}.bloom-stage{display:grid;place-items:center;text-align:center;min-height:330px;background:radial-gradient(circle,#fff,#f6eefb 60%,#fbeaf0);border-radius:24px;padding:14px}.bloom-wrap{width:230px;height:230px;display:grid;place-items:center;position:relative}.bloom-wrap:before{content:"";position:absolute;inset:6px;border:2px dashed #e3cdee;border-radius:50%}.bloom{width:200px;height:200px;position:relative;transform:scale(.55);transition:transform 4s ease-in-out}.bloom i{position:absolute;left:50%;top:50%;width:64px;height:96px;margin:-96px 0 0 -32px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform-origin:50% 100%;background:linear-gradient(180deg,#f3b7c8cc,#f9dbe4cc);mix-blend-mode:multiply}.bloom i:nth-child(1){transform:rotate(0)}.bloom i:nth-child(2){transform:rotate(45deg);background:linear-gradient(180deg,#d3b6e4cc,#ecdff5cc)}.bloom i:nth-child(3){transform:rotate(90deg)}.bloom i:nth-child(4){transform:rotate(135deg);background:linear-gradient(180deg,#d3b6e4cc,#ecdff5cc)}.bloom i:nth-child(5){transform:rotate(180deg)}.bloom i:nth-child(6){transform:rotate(225deg);background:linear-gradient(180deg,#d3b6e4cc,#ecdff5cc)}.bloom i:nth-child(7){transform:rotate(270deg)}.bloom i:nth-child(8){transform:rotate(315deg);background:linear-gradient(180deg,#d3b6e4cc,#ecdff5cc)}.bloom b{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fbd9e6}.br-label{font:800 22px Manrope;color:var(--green);margin-top:6px}.br-count{font:700 34px Manrope;color:var(--rose);line-height:1}
+.pattern{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fffefd;border-radius:14px;padding:10px 12px;margin-bottom:7px}.pattern.active{border-color:var(--green2);background:var(--sage)}.pattern b{font-size:12.5px}.pattern small{display:block;color:var(--muted);font-size:11px}
+.mood-row{display:flex;gap:7px;flex-wrap:wrap}.mood{border:1px solid var(--line);background:#fffefd;border-radius:14px;padding:8px 10px;font-size:20px;min-width:58px;text-align:center}.mood small{display:block;font-size:10px;color:#7a6c75}.mood.sel,.mood:hover{background:var(--green);border-color:var(--green)}.mood.sel small,.mood:hover small{color:#fff}.moodlog{display:flex;gap:6px;margin-top:12px}.moodlog div{text-align:center;font-size:19px;background:#faf3f4;border-radius:11px;padding:5px 7px;flex:1}.moodlog small{display:block;font:9px 'DM Mono',monospace;color:var(--muted)}
+.affirm{background:linear-gradient(135deg,#fbe7ec,#efe8f8);border-radius:20px;padding:20px;text-align:center;min-height:130px;display:grid;place-items:center;font:700 17px/1.4 Manrope;color:#6f4a64}
+.sense{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:14px;margin-bottom:7px}.sense .n{width:44px;height:44px;border-radius:13px;background:var(--cb);display:grid;place-items:center;font-size:20px}
+.pmr-card{background:linear-gradient(135deg,var(--sage),var(--rose-bg));border-radius:22px;padding:22px;text-align:center}.pmr-card .big{font-size:46px}.pmr-state{font:800 22px Manrope;color:var(--green)}
+.timer-big{font:800 52px Manrope;letter-spacing:-2px;color:var(--green)}
+/* people / dreams */
+.person{display:flex;gap:12px;padding:13px;border:1px solid var(--line);border-radius:18px;background:#fffefd;margin-bottom:9px}.avatar-lg{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--cb);flex:0 0 50px}.person .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.dream-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px}.dream{border-radius:22px;padding:16px;background:linear-gradient(160deg,var(--cb),#fff 90%);border:1px solid var(--line);display:flex;flex-direction:column;gap:5px}.dream .big{font-size:36px}.dream input[type=range]{width:100%;accent-color:var(--rose)}.banner{border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#4a3b6e,#7b5c8f 55%,#d98fa5);color:#fff;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;padding:24px 28px;margin-bottom:16px}.banner .eyebrow{color:#e6d8f0}.banner p{color:#f0e6f5;margin:0;max-width:440px;font-size:13px}.banner svg{width:100%;max-height:150px}
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(165px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}.tcol{background:#faf3f4;border-radius:18px;padding:11px}.tcol h4{margin:0 0 9px;font:700 11px Manrope;color:var(--lilac);display:flex;align-items:center;gap:6px}.tcol h4:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rose)}.amb{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;font-size:12px}.amb label{display:flex;gap:6px;align-items:flex-start;font-size:11px;margin-top:4px;color:#5f545b}.amb input{accent-color:var(--green)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:6px 12px;border-radius:99px;background:var(--cb);color:var(--cf);font-size:12px;font-weight:600}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}.cl{font:10px 'DM Sans';fill:#7c767c}.cv{font:700 10px 'DM Sans';fill:#383a36}.cg{stroke:#eee4e4}.catbar{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:11px}.catbar span:first-child{width:92px;color:#6b5d66}.cbt{height:9px;background:#f4eaec;border-radius:10px;flex:1;overflow:hidden}.cbt i{display:block;height:100%;background:linear-gradient(90deg,var(--lilac),var(--rose));border-radius:10px}.catbar b{width:70px;text-align:right;font:10px 'DM Mono',monospace}
+.toast{position:fixed;right:22px;bottom:22px;background:#4f2d6b;color:#fff;padding:11px 16px;border-radius:14px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:50;max-width:320px}.toast.show{opacity:1;transform:none}.footer{text-align:center;color:#a79aa2;font-size:10.5px;padding:26px 0 4px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(3,1fr)}.split,.rlayout,.studio{grid-template-columns:1fr}.hero,.banner{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:950px){.shell{padding:0 16px 30px}.layout{grid-template-columns:1fr;gap:14px}.side{position:static;display:flex;gap:10px;overflow:auto}.nav-label,.side-note,.side-actions{display:none}.nav{display:flex;min-width:max-content}.nav-count{display:none}.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.login-card{grid-template-columns:1fr}.login-art{min-height:0}.topbar .pill{display:none}.grid2,.grid3,.sticky-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.tform{grid-template-columns:1fr 1fr}.composer{grid-template-columns:1fr}.week{gap:4px}.panel{padding:15px}}
+
+/* ===== clean theme ===== */
+:root{--bg:#f7f7f9;--card:#fff;--ink:#1f1e24;--muted:#6e6b76;--line:#e7e5eb;--green:#5b3a78;--green2:#8a63a8;--sage:#f2eef6;--mint:#e6dcef;--shadow:0 1px 2px #1f1e240a;--r:14px}
+svg.i{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.pico,.sico,.emoji-box,.chan-ico,.avatar-lg,.sense .n{color:var(--cf,var(--green))}.emoji-box,.pico,.sico,.chan-ico{border-radius:10px}
+.panel,.stat,.ucard,.dream,.person{border-radius:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px}.btn:hover{transform:none}.btn.small{border-radius:8px}
+.tab{display:inline-flex;align-items:center;gap:6px}.nav button{border-radius:9px}.nav .ico{display:grid;place-items:center;font-size:15px}
+.brand-mark{color:#fff}.hero{background:#4b3064;border-radius:18px}.banner{background:#3d3159;border-radius:18px}.login-art{background:#4b3064}
+.big svg.i,.ucard .big svg.i{stroke-width:1.4}.mood svg.i{display:block;margin:0 auto 4px}.x svg.i{width:14px;height:14px}
+.check:checked:after{content:''!important;left:4px!important;top:1px!important;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.x[data-edit]{color:var(--green2)}.cardacts{display:flex;gap:6px;margin-top:8px}.mg{margin-top:10px;display:block}
+.emopick{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.emopick button{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:8px;width:32px;height:32px;display:grid;place-items:center}.emopick button.sel{background:var(--green);color:#fff}
+dialog{max-height:90vh;overflow:auto;border-radius:18px}.toast{background:#26212e}.toast.show{pointer-events:auto}.undo{margin-left:8px;border:0;background:#fff;color:var(--green);border-radius:7px;padding:2px 10px;font-weight:700}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></symbol><symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 6.528V3a1 1 0 0 1 1-1" /> <path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21" /></symbol><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-battery-medium" viewBox="0 0 24 24"><path d="M10 14v-4" /> <path d="M22 14v-4" /> <path d="M6 14v-4" /> <rect x="2" y="6" width="16" height="12" rx="2" /></symbol><symbol id="i-biceps-flexed" viewBox="0 0 24 24"><path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" /> <path d="M15 14a5 5 0 0 0-7.584 2" /> <path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" /></symbol><symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /></symbol><symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8" /> <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1" /> <path d="M2 21h20" /> <path d="M7 8v3" /> <path d="M12 8v3" /> <path d="M17 8v3" /> <path d="M7 4h.01" /> <path d="M12 4h.01" /> <path d="M17 4h.01" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-cherry" viewBox="0 0 24 24"><path d="M2 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3" /> <path d="M12 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3" /> <path d="M7 14c3.22-2.91 4.29-8.75 5-12 1.66 2.38 4.94 9 5 12" /> <path d="M22 9c-4.29 0-7.14-2.33-10-7 5.71 0 10 4.67 10 7" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></symbol><symbol id="i-cloud-lightning" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" /> <path d="m13 12-3 5h4l-3 5" /></symbol><symbol id="i-cloud-sun" viewBox="0 0 24 24"><path d="M12 2v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="M20 12h2" /> <path d="m19.07 4.93-1.41 1.41" /> <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" /> <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol><symbol id="i-cooking-pot" viewBox="0 0 24 24"><path d="M2 12h20" /> <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="m4 8 16-4" /> <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" /></symbol><symbol id="i-dna" viewBox="0 0 24 24"><path d="m10 16 1.5 1.5" /> <path d="m14 8-1.5-1.5" /> <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /> <path d="m16.5 10.5 1 1" /> <path d="m17 6-2.891-2.891" /> <path d="M2 15c6.667-6 13.333 0 20-6" /> <path d="m20 9 .891.891" /> <path d="M3.109 14.109 4 15" /> <path d="m6.5 12.5 1 1" /> <path d="m7 18 2.891 2.891" /> <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></symbol><symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-factory" viewBox="0 0 24 24"><path d="M12 16h.01" /> <path d="M16 16h.01" /> <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /> <path d="M8 16h.01" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol><symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol><symbol id="i-flower" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /> <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" /> <path d="M12 7.5V9" /> <path d="M7.5 12H9" /> <path d="M16.5 12H15" /> <path d="M12 16.5V15" /> <path d="m8 8 1.88 1.88" /> <path d="M14.12 9.88 16 8" /> <path d="m8 16 1.88-1.88" /> <path d="M14.12 14.12 16 16" /></symbol><symbol id="i-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" /> <path d="M16 17h4" /> <path d="M4 13h4" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol><symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20" /> <path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13" /></symbol><symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></symbol><symbol id="i-lock-open" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 9.9-1" /></symbol><symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol><symbol id="i-milk" viewBox="0 0 24 24"><path d="M8 2h8" /> <path d="M9 2v2.789a4 4 0 0 1-.672 2.219l-.656.984A4 4 0 0 0 7 10.212V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.789a4 4 0 0 0-.672-2.219l-.656-.984A4 4 0 0 1 15 4.788V2" /> <path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" /></symbol><symbol id="i-mirror-round" viewBox="0 0 24 24"><path d="M10 6.6 8.6 8" /> <path d="M12 18v4" /> <path d="M15 7.5 9.5 13" /> <path d="M7 22h10" /> <circle cx="12" cy="10" r="8" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-move-vertical" viewBox="0 0 24 24"><path d="M12 2v20" /> <path d="m8 18 4 4 4-4" /> <path d="m8 6 4-4 4 4" /></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19" /> <circle cx="18" cy="16" r="3" /> <circle cx="6" cy="19" r="3" /></symbol><symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-piggy-bank" viewBox="0 0 24 24"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-rainbow" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0" /> <path d="M6 17a6 6 0 0 1 12 0" /> <path d="M10 17a2 2 0 0 1 4 0" /></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></symbol><symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.79 1.79 0 0 1-.004-1.784L7.196 9.5" /> <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.78 1.78 0 0 0 0-1.775l-1.226-2.12" /> <path d="m14 16-3 3 3 3" /> <path d="M8.293 13.596 7.196 9.5 3.1 10.598" /> <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.78 1.78 0 0 1 1.546.888l3.943 6.843" /> <path d="m13.378 9.633 4.096 1.098 1.097-4.096" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol><symbol id="i-salad" viewBox="0 0 24 24"><path d="M19.496 12a2.5 2.5 0 0 0 .399-2.214A2 2 0 0 0 20.32 6.5 2 2 0 0 0 19 3a2 2 0 0 0-1.5.68 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 12l4-4" /> <path d="M4 12a1 1 0 0 0-.99 1.133A9 9 0 0 0 12 21a9 9 0 0 0 8.99-7.867A1 1 0 0 0 20 12z" /> <path d="M7 21h10" /> <path d="M9.85 6.907A3.5 3.5 0 0 0 5.05 12" /></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></symbol><symbol id="i-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-shopping-basket" viewBox="0 0 24 24"><path d="m15 11-1 9" /> <path d="m19 11-4-7" /> <path d="M2 11h20" /> <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" /> <path d="M4.5 15.5h15" /> <path d="m5 11 4-7" /> <path d="m9 11 1 9" /></symbol><symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M16.472 15a6 6 0 0 1-8.943 0" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol><symbol id="i-smile-plus" viewBox="0 0 24 24"><path d="M13.267 2.08a10 10 0 1 0 8.653 8.653" /> <path d="M15 10V9" /> <path d="M16 5h6" /> <path d="M16.472 15a6 6 0 0 1-8.943 0" /> <path d="M19 2v6" /> <path d="M9 10V9" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></symbol><symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-tree-pine" viewBox="0 0 24 24"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z" /> <path d="M12 22v-3" /></symbol><symbol id="i-trending-up" viewBox="0 0 24 24"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></symbol><symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /> <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" /></symbol><symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-wheat" viewBox="0 0 24 24"><path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol></svg>
+
+<!-- ============ LOGIN (internal tool: no sign-up) ============ -->
+<div class="login" id="login">
+  <div class="login-card">
+    <div class="login-art">
+      <div><div class="eyebrow" style="color:#ecd3f2">FIELDNOTES · PRIVATE WORKSPACE</div><h2>Your corner of the lab, your pace.</h2><p>Study, research, rest, family and dreams, all in one calm place.</p></div>
+      <svg viewBox="0 0 360 190" aria-hidden="true"><circle cx="290" cy="45" r="30" fill="#fbd9e6"/><circle cx="290" cy="45" r="44" fill="#fbd9e6" opacity=".25"/><path d="M0 140Q90 90 180 130T360 110V190H0Z" fill="#d58fc0"/><path d="M0 165Q110 125 200 158T360 150V190H0Z" fill="#4f2d6b"/><g transform="translate(60 38)"><path d="M26 0h20v28l24 44c4 8-1 17-10 17H12C3 89-2 80 2 72l24-44z" fill="#fffdfc" opacity=".93"/><path d="M14 58h44l12 14c4 8-1 17-10 17H12C3 89-2 80 2 72z" fill="#d9788f" opacity=".8"/><circle cx="30" cy="48" r="4" fill="#f3b7c8"/><circle cx="42" cy="38" r="3" fill="#f3b7c8"/></g><g fill="#f3e8fa"><path d="M200 150c-6-30 4-52 26-64 4 28-4 52-26 64z"/><path d="M230 150c4-26 20-42 44-46-2 26-18 42-44 46z" fill="#ead3f3"/><path d="M168 152c-14-18-14-38-2-56 14 16 14 38 2 56z" fill="#f3b7c8"/></g></svg>
+    </div>
+    <form class="login-form" id="loginForm" autocomplete="off">
+      <div><div class="eyebrow">WELCOME BACK</div><h1 style="font-size:28px">Sign in</h1></div>
+      <label>Username<input class="input" id="loginUser" required autocomplete="username"></label>
+      <label>Password<input class="input" id="loginPass" type="password" required autocomplete="current-password"></label>
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="btn primary" style="padding:12px">Open my planner</button>
+      <div class="hint" id="loginHint"></div>
+      <p class="tiny muted" style="margin:0">Internal tool: access is provided by the owner. There is no public sign-up. This demo login is a front-end placeholder, not real security.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="shell hidden" id="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg></div><div>fieldnotes<small>FOOD SCIENCE · STUDENT LIFE</small></div></div>
+    <div class="topright"><div class="pill" id="todayText"></div><div class="pill" id="whoPill"></div><div class="avatar" id="avatar">F</div></div>
+  </header>
+  <div class="layout">
+    <aside class="side">
+      <div>
+        <nav class="nav" aria-label="Main navigation">
+          <div class="nav-label">HOME</div>
+          <button class="active" data-page="home"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg></span>My snapshot</button>
+          <div class="nav-label">ACADEMICS</div>
+          <button data-page="study"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span>Study &amp; units<span class="nav-count" id="cStudy">0</span></button>
+          <button data-page="todo"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span>To-do list<span class="nav-count" id="cTodo">0</span></button>
+          <button data-page="research"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span>Research channels<span class="nav-count" id="cResearch">0</span></button>
+          <button data-page="calendar"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span>Calendar<span class="nav-count" id="cCal">0</span></button>
+          <div class="nav-label">WHOLE YOU</div>
+          <button data-page="mind"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg></span>Mind &amp; calm</button>
+          <button data-page="people"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span>People &amp; family<span class="nav-count" id="cPeople">0</span></button>
+          <button data-page="dreams"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span>Dreams &amp; ambitions</button>
+          <div class="nav-label">LIFE</div>
+          <button data-page="growth"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-rainbow"/></svg></span>Growth &amp; community</button>
+          <div class="nav-label">MORE</div>
+          <button data-page="manage"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span>Manage my data</button>
+        </nav>
+        <div class="side-note"><strong>A gentle reminder</strong>Good work includes knowing when to pause. Your worth isn't measured by your checklist.</div>
+        <div class="side-actions"><button class="btn small" data-edit="profile:me"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> My profile &amp; goal</button><button class="btn small" id="btnXml"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Download my data (XML)</button><button class="btn small" id="btnReset"><svg class="i" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Reset demo data</button><button class="btn small" id="btnLogout"><svg class="i" aria-hidden="true"><use href="#i-log-out"/></svg> Sign out</button></div>
+      </div>
+    </aside>
+    <main>
+
+<!-- HOME -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div><div class="eyebrow" id="heroEyebrow"></div><h1 id="heroTitle"></h1><p>Scientist-in-the-making, daughter, friend, dreamer. Here is your day at a glance.</p>
+      <div class="hero-actions"><button class="btn light" data-go="mind"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg> Breathing break</button><button class="btn ghost" data-go="todo"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg> Open to-do list</button><button class="btn ghost" data-go="research"><svg class="i" aria-hidden="true"><use href="#i-microscope"/></svg> Research</button></div></div>
+    <svg class="hero-art" viewBox="0 0 360 220" aria-hidden="true"><circle cx="290" cy="52" r="32" fill="#fbd9e6"/><circle cx="290" cy="52" r="48" fill="#fbd9e6" opacity=".22"/><path d="M0 165Q90 110 180 155T360 135V220H0Z" fill="#d58fc0"/><path d="M0 192Q110 150 200 184T360 172V220H0Z" fill="#4f2d6b"/><g transform="translate(55 28)"><path d="M32 0h24v34l30 54c5 9-1 20-11 20H13C3 108-3 97 2 88l30-54z" fill="#fffdfc" opacity=".94"/><path d="M16 72h56l14 16c5 9-1 20-11 20H13C3 108-3 97 2 88z" fill="#d9788f" opacity=".85"/><circle cx="34" cy="60" r="5" fill="#f3b7c8"/><circle cx="50" cy="46" r="3.5" fill="#f3b7c8"/><circle cx="44" cy="82" r="4" fill="#fff" opacity=".6"/></g><g><path d="M215 170c-7-34 5-60 30-72 4 32-5 60-30 72z" fill="#f3e8fa"/><path d="M250 172c5-30 22-48 50-52-2 30-20 48-50 52z" fill="#ead3f3"/><path d="M185 174c-16-20-16-44-2-64 16 18 16 44 2 64z" fill="#f3b7c8"/><circle cx="150" cy="60" r="3" fill="#fff"/><circle cx="180" cy="34" r="2" fill="#fff"/><circle cx="130" cy="30" r="2.5" fill="#fff"/></g></svg>
+  </div>
+  <div class="stats" id="homeStats"></div>
+  <div class="grid2">
+    <article class="panel"><div class="ph"><span class="pico c-rose"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span><div><h2>Today's focus</h2><p>Top three by priority and date</p></div><button class="btn small" data-go="todo">All tasks</button></div><div id="homeFocus"></div></article>
+    <article class="panel"><div class="ph"><span class="pico c-lilac"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><div><h2>Next up</h2><p>Deadlines, events &amp; people dates</p></div><button class="btn small" data-go="calendar">Calendar</button></div><div id="homeAgenda"></div></article>
+  </div>
+  <div class="grid2 mt">
+    <article class="panel"><div class="ph"><span class="pico c-green"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg></span><div><h2>My units</h2><p>Progress through this semester</p></div><button class="btn small" data-go="study">Open</button></div><div id="homeUnits"></div></article>
+    <article class="panel"><div class="ph"><span class="pico c-peach"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg></span><div><h2>Mind moment</h2><p>How are you, right now?</p></div></div><div class="mood-row" id="homeMood"></div><div class="affirm" style="margin-top:12px;min-height:90px;font-size:15px" id="homeAffirm"></div><div class="hero-actions"><button class="btn primary small" data-go="mind"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg> Breathe with me</button></div></article>
+  </div>
+  <div class="grid3 mt">
+    <article class="panel"><div class="ph"><span class="pico c-rose"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div><h2>People to check in on</h2></div></div><div id="homePeople"></div></article>
+    <article class="panel"><div class="ph"><span class="pico c-lilac"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><div><h2>Dream spotlight</h2></div></div><div id="homeDream"></div></article>
+    <article class="panel"><div class="ph"><span class="pico c-sky"><svg class="i" aria-hidden="true"><use href="#i-microscope"/></svg></span><div><h2>Latest research notes</h2></div></div><div id="homeResearch"></div></article>
+  </div>
+</section>
+
+<!-- STUDY -->
+<section class="page" id="page-study">
+  <div class="page-head"><div><div class="eyebrow">UNITS · LABS · DEADLINES</div><h1>Study &amp; units</h1><p class="muted" style="margin:0">Everything for your units lives in one panel. Switch tabs instead of scrolling.</p></div><div class="head-actions"><button class="btn primary" data-add="units">+ Add unit</button><button class="btn" data-sem><svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg> New semester</button><button class="btn primary" data-open="assessmentDialog">+ Add assessment</button><button class="btn" data-open="learningDialog">+ Learning goal</button></div></div>
+  <article class="panel">
+    <div class="tabs" data-tabs="study"><button class="tab active" data-tab="units"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg> My units</button><button class="tab" data-tab="assess"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg> Assessments</button><button class="tab" data-tab="week"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg> Week rhythm</button><button class="tab" data-tab="learn"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg> Learning goals</button><button class="tab" data-tab="lab"><svg class="i" aria-hidden="true"><use href="#i-flask-conical"/></svg> Lab projects</button></div>
+    <div class="tabpane active" data-pane="study:units"><div class="cards" id="unitCards"></div></div>
+    <div class="tabpane" data-pane="study:assess"><div class="grid2"><div><h3>Coursework</h3><div class="toolbar"><select class="input" data-units="all" id="aUnit"></select></div><div id="assignList"></div></div><div><h3>CATs &amp; exams</h3><div id="examList"></div><div class="note-box c-peach" style="margin-top:14px"><strong>Study cue</strong>One 25-minute recall block, then a proper break. Testing yourself beats rereading when you're tired.</div></div></div></div>
+    <div class="tabpane" data-pane="study:week"><div class="week" id="weekStrip"></div></div>
+    <div class="tabpane" data-pane="study:learn"><div class="cards" id="learnCards"></div></div>
+    <div class="tabpane" data-pane="study:lab"><button class="btn small" data-add="labProjects" style="margin-bottom:12px">+ Add lab project</button><div class="cards" id="labCards"></div></div>
+  </article>
+</section>
+
+<!-- TODO -->
+<section class="page" id="page-todo">
+  <div class="page-head"><div><div class="eyebrow">CAPTURE · SORT · START SMALL</div><h1>To-do list</h1><p class="muted" style="margin:0">Every task has a unit, a priority and a notes space.</p></div></div>
+  <div class="split">
+    <article class="panel">
+      <div class="ph"><span class="pico c-green"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg></span><div><h2>My tasks</h2><p>Add, filter and group by unit or priority</p></div></div>
+      <form class="tform" data-form="task">
+        <input class="input span2" name="title" required maxlength="120" placeholder="What needs doing?">
+        <select class="input" name="unit" data-units="task"></select>
+        <select class="input" name="priority"><option value="high">High priority</option><option value="medium" selected>Normal</option><option value="low">Low</option></select>
+        <select class="input" name="category"><option>Study</option><option>Research</option><option>Personal</option><option>Family</option><option>Wellbeing</option><option>Skills</option></select>
+        <input class="input" type="date" name="due" aria-label="Due date">
+        <textarea class="input span2" name="notes" rows="2" placeholder="Notes: steps, links, what 'done' looks like…"></textarea>
+        <button class="btn primary span2">+ Add task</button>
+      </form>
+      <div class="toolbar"><select class="input" id="fStatus"><option value="open">Open</option><option value="done">Done</option><option value="all">All</option></select><select class="input" id="fPrio"><option value="all">All priorities</option><option value="high">High</option><option value="medium">Normal</option><option value="low">Low</option></select><select class="input" id="fUnit" data-units="all"></select><select class="input" id="fView"><option value="list">View: sorted list</option><option value="unit">View: by unit</option><option value="priority">View: by priority</option></select></div>
+      <div id="taskList"></div>
+    </article>
+    <div class="stack">
+      <article class="panel"><div class="ph"><span class="pico c-rose"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span><div><h2>Focus list</h2><p>Your next three</p></div></div><div id="todoFocus"></div></article>
+      <article class="panel"><div class="ph"><span class="pico c-lilac"><svg class="i" aria-hidden="true"><use href="#i-chart-column"/></svg></span><div><h2>Progress by unit</h2></div></div><div id="todoUnits"></div></article>
+      <article class="panel"><div class="ph"><span class="pico c-peach"><svg class="i" aria-hidden="true"><use href="#i-battery-medium"/></svg></span><div><h2>Capacity check</h2></div></div><input type="range" min="1" max="5" id="capacity" style="width:100%;accent-color:var(--green)"><div class="tiny muted" style="display:flex;justify-content:space-between"><span>Room to breathe</span><span>Very full</span></div><div class="note-box c-green" style="margin-top:10px" id="capMsg"></div><div class="prompt">1–1–1 reset: one essential task, one for future-you, one for recovery.</div></article>
+      <article class="panel"><div class="ph"><span class="pico c-gold"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg></span><div><h2>Notes board</h2><p>Quick thoughts and reminders</p></div></div>
+        <form class="form-grid" data-form="note" style="margin-bottom:12px"><input class="input" name="title" required placeholder="Note title" maxlength="50"><textarea class="input" name="text" rows="2" required placeholder="Write it down…"></textarea><div style="display:flex;gap:8px"><select class="input" name="color"><option value="gold">Yellow</option><option value="rose">Pink</option><option value="green">Green</option><option value="lilac">Lilac</option><option value="sky">Blue</option></select><button class="btn primary">Pin note</button></div></form>
+        <div class="sticky-grid" id="notesBoard"></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="page" id="page-research">
+  <div class="page-head"><div><div class="eyebrow">FOOD SCIENCE RESEARCH SPACE</div><h1>Research channels</h1><p class="muted" style="margin:0">One channel per topic. Drop questions, ideas, sources, experiments and data as notes.</p></div><div class="head-actions"><button class="btn primary" data-open="channelDialog">+ New channel</button><button class="btn" data-open="rprojDialog">+ Research project</button></div></div>
+  <div class="stats" id="resStats" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="rlayout">
+    <article class="panel"><div class="ph"><span class="pico c-sky">#</span><div><h2>Channels</h2></div></div><div id="chList"></div></article>
+    <article class="panel"><div id="chHead"></div>
+      <form class="composer" data-form="post"><select class="input" name="kind"><option>Question</option><option>Idea</option><option>Source</option><option>Experiment</option><option>Data</option><option>Reflection</option></select><input class="input" name="title" required placeholder="Title, e.g. Does pH affect shelf life of mango juice?" maxlength="120"><textarea class="input span2" name="text" rows="2" placeholder="Details, findings, what to do next…"></textarea><input class="input span2" name="link" type="url" placeholder="Link (optional) https://…"><button class="btn primary span2">Post to channel</button></form>
+      <div id="chFeed"></div></article>
+  </div>
+  <article class="panel mt"><div class="ph"><span class="pico c-lilac"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg></span><div><h2>Research workbench</h2><p>Pipeline, trusted sources and question builder</p></div></div>
+    <div class="tabs" data-tabs="res"><button class="tab active" data-tab="pipe"><svg class="i" aria-hidden="true"><use href="#i-flask-conical"/></svg> Pipeline</button><button class="tab" data-tab="src"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg> Sources &amp; databases</button><button class="tab" data-tab="rq"><svg class="i" aria-hidden="true"><use href="#i-circle-help"/></svg> Question builder</button></div>
+    <div class="tabpane active" data-pane="res:pipe"><div class="kanban" id="kanban"></div></div>
+    <div class="tabpane" data-pane="res:src"><div class="srcgrid" id="srcGrid"></div><p class="tiny muted" style="margin-top:12px">Tip: note a source in a channel the moment you find it, with one sentence on why it matters.</p></div>
+    <div class="tabpane" data-pane="res:rq"><div class="rq" id="rqBox"></div></div>
+  </article>
+</section>
+
+<!-- CALENDAR -->
+<section class="page" id="page-calendar">
+  <div class="page-head"><div><div class="eyebrow">CLASSES · CHECK-INS · PLANS</div><h1>Calendar</h1><p class="muted" style="margin:0">Events, appointments, deadlines, birthdays and family dates in one agenda.</p></div><button class="btn primary" data-open="eventDialog">+ Add event</button></div>
+  <div class="stats" id="calStats" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="grid2"><article class="panel"><div class="ph"><span class="pico c-green"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><div><h2>This week</h2></div></div><div class="week" id="calWeek"></div><div class="note-box c-rose" style="margin-top:14px"><strong>Appointments are for you, too</strong>Leave travel time, add a prep note, and give yourself space after anything that takes energy.</div></article>
+  <article class="panel"><div class="ph"><span class="pico c-lilac"><svg class="i" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><div><h2>Agenda</h2><p>Everything coming up</p></div></div><div id="calAgenda"></div></article></div>
+</section>
+
+<!-- MIND -->
+<section class="page" id="page-mind">
+  <div class="page-head"><div><div class="eyebrow">CARE IS PART OF THE PLAN</div><h1>Mind &amp; calm</h1><p class="muted" style="margin:0">Breathing, grounding, relaxation and reflection. Pick one and give it a few minutes.</p></div></div>
+  <div class="grid2">
+    <article class="panel"><div class="ph"><span class="pico c-peach"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><div><h2>Mood check-in</h2><p>Private, saved on this device</p></div></div><div class="mood-row" id="moodRow"></div><div id="moodTip" class="note-box c-green" style="margin-top:12px"></div><div class="moodlog" id="moodLog"></div></article>
+    <article class="panel"><div class="ph"><span class="pico c-rose"><svg class="i" aria-hidden="true"><use href="#i-mirror-round"/></svg></span><div><h2>Affirmation</h2></div><button class="btn small" id="btnAffirm">New one <svg class="i" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button></div><div class="affirm" id="affirmBox"></div></article>
+  </div>
+  <article class="panel mt"><div class="ph"><span class="pico c-green"><svg class="i" aria-hidden="true"><use href="#i-flower-2"/></svg></span><div><h2>Relaxation studio</h2><p>Mind-relaxation exercises in one place</p></div></div>
+    <div class="tabs" data-tabs="mind"><button class="tab active" data-tab="breathe"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg> Breathing</button><button class="tab" data-tab="ground"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg> Grounding 5-4-3-2-1</button><button class="tab" data-tab="pmr"><svg class="i" aria-hidden="true"><use href="#i-heart-handshake"/></svg> Muscle release</button><button class="tab" data-tab="quiet"><svg class="i" aria-hidden="true"><use href="#i-flame"/></svg> Quiet minutes</button><button class="tab" data-tab="reflect"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg> Gratitude</button><button class="tab" data-tab="care"><svg class="i" aria-hidden="true"><use href="#i-coffee"/></svg> Small care</button></div>
+    <div class="tabpane active" data-pane="mind:breathe"><div class="studio"><div class="bloom-stage"><div class="bloom-wrap"><div class="bloom" id="bloom"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div><div class="br-label" id="brLabel">Ready when you are</div><div class="br-count" id="brCount">·</div><div class="tiny muted">Cycle <b id="brCycles">0</b> of <span id="brTarget">6</span></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn primary" id="brStart"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Start</button><button class="btn" id="brStop"><svg class="i" aria-hidden="true"><use href="#i-square"/></svg> Stop</button></div></div>
+      <div><div class="eyebrow" style="margin-bottom:8px">CHOOSE A PATTERN</div><div id="patterns"></div><label class="tiny muted">Cycles <select class="input" id="brCycleSel" style="width:auto;display:inline-block;padding:4px 8px"><option>4</option><option selected>6</option><option>8</option><option>10</option></select></label><p class="tiny muted" style="margin:10px 0 0">Breathe gently through your nose. If you feel dizzy, stop and return to normal breathing.</p></div></div></div>
+    <div class="tabpane" data-pane="mind:ground"><p class="muted">Name what is around you to bring attention back to the present. Tick each when done.</p><div id="groundList"></div><button class="btn small" id="groundReset">Start over</button></div>
+    <div class="tabpane" data-pane="mind:pmr"><div class="pmr-card"><div class="eyebrow" id="pmrStep">STEP 1</div><div class="big" id="pmrIcon"><svg class="i" aria-hidden="true"><use href="#i-hand"/></svg></div><h2 id="pmrArea" style="margin:6px 0">Hands</h2><div class="pmr-state" id="pmrState">Press play</div><p class="muted" id="pmrTip" style="margin:6px 0 12px"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" id="pmrPrev"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg> Back</button><button class="btn primary" id="pmrPlay"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Guide me</button><button class="btn" id="pmrNext">Next <svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button></div></div></div>
+    <div class="tabpane" data-pane="mind:quiet"><div style="text-align:center;padding:10px"><div class="timer-big" id="qTime">05:00</div><div class="note-box c-lilac" id="qPrompt" style="max-width:420px;margin:10px auto">Pick a length, then sit, rest, and let your thoughts pass like clouds.</div><div class="mood-row" style="justify-content:center" id="qLens"></div><div style="margin-top:12px"><button class="btn primary" id="qStart"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Begin</button> <button class="btn" id="qStop"><svg class="i" aria-hidden="true"><use href="#i-square"/></svg> End</button></div></div></div>
+    <div class="tabpane" data-pane="mind:reflect"><div class="grid2"><div><form class="form-grid" data-form="gratitude"><label id="gratPrompt">Today I'm grateful for…</label><textarea class="input" name="text" rows="3" required placeholder="Even something small counts."></textarea><button class="btn primary">Save to journal</button></form></div><div><h3>Gratitude journal</h3><div id="gratList"></div></div></div></div>
+    <div class="tabpane" data-pane="mind:care"><div class="grid2"><div id="careList"></div><div class="note-box c-rose"><strong>Before study</strong>Water, one task, a gentle timer.<br><strong style="margin-top:8px">Between blocks</strong>Stand, stretch, look away from the screen, breathe.<br><strong style="margin-top:8px">After class</strong>One thing you understood, one question to revisit.<p class="tiny" style="margin:10px 0 0">This planner isn't a mental health service. If you're struggling or unsafe, contact someone you trust or a qualified local professional.</p></div></div></div>
+  </article>
+</section>
+
+<!-- PEOPLE -->
+<section class="page" id="page-people">
+  <div class="page-head"><div><div class="eyebrow">RELATIONSHIPS · FAMILY · BELONGING</div><h1>People &amp; family</h1><p class="muted" style="margin:0">The people who hold you up, and the care you want to give back.</p></div><div class="head-actions"><button class="btn primary" data-open="personDialog">+ Add person</button><button class="btn" data-open="famDialog">+ Family task</button></div></div>
+  <div class="stats" id="peopleStats" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div class="split">
+    <article class="panel"><div class="tabs" data-tabs="ppl"><button class="tab active" data-tab="family"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> Family</button><button class="tab" data-tab="friends"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> Friends &amp; mentors</button><button class="tab" data-tab="duties"><svg class="i" aria-hidden="true"><use href="#i-house"/></svg> Family responsibilities</button></div>
+      <div class="tabpane active" data-pane="ppl:family" id="famList"></div>
+      <div class="tabpane" data-pane="ppl:friends" id="friendList"></div>
+      <div class="tabpane" data-pane="ppl:duties" id="dutyList"></div></article>
+    <div class="stack">
+      <article class="panel"><div class="ph"><span class="pico c-rose"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><div><h2>Birthdays &amp; occasions</h2></div></div><div id="bdayList"></div></article>
+      <article class="panel"><div class="ph"><span class="pico c-green"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg></span><div><h2>Support &amp; boundaries</h2><p>Private notes</p></div></div><textarea class="input" rows="5" data-misc="supportNotes" placeholder="Who supports me? What do I need to say no to? What do I want to ask for?"></textarea></article>
+      <article class="panel"><div class="ph"><span class="pico c-lilac"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span><div><h2>Reflections</h2></div></div><div class="prompt">Who made me feel seen this week?</div><div class="prompt">Who might love a message from me today?</div><div class="prompt">A family tradition I want to keep alive…</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- DREAMS -->
+<section class="page" id="page-dreams">
+  <div class="banner"><div><div class="eyebrow">DREAMS · AMBITIONS · VALUES</div><h1 style="color:#fff">Big dreams, small next steps.</h1><p>Write the dream down, then give it a year, a reason and one tiny first step.</p><div class="hero-actions"><button class="btn light" data-open="dreamDialog"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg> Add a dream</button><button class="btn ghost" data-open="ambDialog"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg> Add an ambition</button></div></div>
+    <svg viewBox="0 0 320 150" aria-hidden="true"><circle cx="250" cy="38" r="22" fill="#fbe7b0"/><g fill="#fff"><circle cx="40" cy="30" r="2"/><circle cx="90" cy="18" r="1.6"/><circle cx="140" cy="44" r="2"/><circle cx="190" cy="16" r="1.5"/><circle cx="300" cy="80" r="1.8"/><circle cx="70" cy="70" r="1.5"/></g><path d="M0 150V110L60 70l50 40 50-60 60 70 50-40 50 50v10z" fill="#3a2d58" opacity=".7"/><path d="M0 150V125L70 98l60 30 60-34 70 40 60-22v13z" fill="#2a2145"/></svg></div>
+  <article class="panel"><div class="ph"><span class="pico c-lilac"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span><div><h2>Dream board</h2><p>Drag the slider as it grows</p></div></div><div class="dream-grid" id="dreamGrid"></div></article>
+  <article class="panel mt"><div class="ph"><span class="pico c-rose"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg></span><div><h2>Ambition roadmap</h2><p>From this semester to ten years ahead</p></div></div><div class="timeline" id="timeline"></div></article>
+  <div class="grid2 mt"><article class="panel"><div class="ph"><span class="pico c-green"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></span><div><h2>My values</h2></div></div><div class="chips" id="valueChips"></div><div class="prompt" style="margin-top:14px">When I make a hard choice, these are my compass.</div></article>
+  <article class="panel"><div class="ph"><span class="pico c-peach"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><div><h2>Letter to future me</h2><p>Saved on this device</p></div></div><textarea class="input" rows="6" data-misc="futureLetter" placeholder="Dear future me…"></textarea></article></div>
+</section>
+
+<!-- GROWTH -->
+<section class="page" id="page-growth">
+  <div class="page-head"><div><div class="eyebrow">CONTRIBUTE · LEARN · EXPLORE</div><h1>Growth &amp; community</h1><p class="muted" style="margin:0">Projects, volunteering, skills, side ideas and the joyful stuff.</p></div><button class="btn primary" data-open="contribDialog">+ Add contribution</button></div>
+  <article class="panel"><div class="tabs" data-tabs="gr"><button class="tab active" data-tab="proj"><svg class="i" aria-hidden="true"><use href="#i-handshake"/></svg> Projects &amp; volunteering</button><button class="tab" data-tab="skills"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg> Skills</button><button class="tab" data-tab="opps"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg> Opportunities</button><button class="tab" data-tab="fun"><svg class="i" aria-hidden="true"><use href="#i-shopping-basket"/></svg> Fun &amp; hobbies</button></div>
+    <div class="tabpane active" data-pane="gr:proj"><div class="grid2"><div><h3>Projects I'm part of</h3><div id="projList"></div></div><div><h3>Volunteering · <span id="volHours">0</span> hours planned</h3><div id="volList"></div></div></div></div>
+    <div class="tabpane" data-pane="gr:skills"><div class="grid2"><div id="skillList"></div><div><button class="btn small" data-open="skillDialog" style="margin-bottom:10px">+ Add a skill</button><div class="note-box c-lilac"><strong>Skill-building idea</strong>Make one small showable thing this month: a clean lab notebook page, a one-page literature summary, a sensory results chart, or a short explainer on a food-safety concept.</div></div></div></div>
+    <div class="tabpane" data-pane="gr:opps"><div class="note-box c-peach" style="margin-bottom:12px"><strong>Demo ideas, not live listings</strong>Pay figures are illustrative. Verify any organisation, and never pay an application fee or share sensitive documents with an unverified contact.</div><button class="btn small" data-add="opportunities" style="margin-bottom:12px">+ Add opportunity</button><div class="grid3" id="oppList"></div></div>
+    <div class="tabpane" data-pane="gr:fun"><div class="grid2"><div><div style="display:flex;justify-content:space-between;align-items:center"><h3>Picnic planner</h3><button class="btn small" data-open="picnicDialog">+ Plan one</button></div><div id="picnicList" style="margin-top:10px"></div></div><div><h3>Hobbies &amp; small joys</h3><div id="hobbyList"></div><div class="prompt">A hobby doesn't need to become productive to be worth your time.</div></div></div></div>
+  </article>
+</section>
+
+    <section class="page" id="page-manage"><div class="page-head"><div><div class="eyebrow">ADD · EDIT · DELETE EVERYTHING</div><h1><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg> Manage my data</h1><p class="muted" style="margin:0">Every list in the planner lives here: units, tasks, dropdown options, affirmations, breathing patterns and more. Past-semester units can be restored.</p></div></div><article class="panel"><div class="toolbar"><select class="input" id="mgSel" style="min-width:230px"></select><button class="btn primary" id="mgAdd">+ Add new</button></div><div id="mgList"></div></article></section></main>
+  </div>
+  <div class="footer">A student-made space for learning, rest and everything in between · Demo data is editable in the XML block at the bottom of this file</div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ DIALOGS ============ -->
+<dialog id="assessmentDialog"><div class="dialog-head"><h2>Add an assessment</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="assessment"><label>Title<input class="input" name="title" required placeholder="e.g. Food Chemistry CAT 3"></label><label>Unit<select class="input" name="unit" data-units="plain"></select></label><label>Type<select class="input" name="type"><option>Assignment</option><option>Lab report</option><option>CAT</option><option>Exam</option></select></label><label>Due date<input class="input" name="date" type="date" required></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="learningDialog"><div class="dialog-head"><h2>Set a learning goal</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="learning"><label>What do you want to learn?<input class="input" name="title" required></label><label>Unit or area<input class="input" name="area" required placeholder="e.g. Food Chemistry"></label><label>One small practice<input class="input" name="practice" required></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="channelDialog"><div class="dialog-head"><h2>New research channel</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="channel"><label>Channel name<input class="input" name="name" required maxlength="30" placeholder="e.g. fermentation"></label><label>Icon<select class="input" name="icon"><option value="flower">flower</option><option value="heart">heart</option><option value="sparkles">sparkles</option><option value="star">star</option><option value="book-open">book open</option><option value="flask-conical" selected>flask conical</option><option value="microscope">microscope</option><option value="leaf">leaf</option><option value="graduation-cap">graduation cap</option><option value="file-text">file text</option><option value="flag">flag</option><option value="target">target</option><option value="users">users</option><option value="user-round">user round</option><option value="house">house</option><option value="calendar-days">calendar days</option><option value="mail">mail</option><option value="coffee">coffee</option><option value="droplet">droplet</option><option value="salad">salad</option><option value="apple">apple</option><option value="cake">cake</option><option value="shield-check">shield check</option><option value="globe">globe</option><option value="factory">factory</option><option value="music">music</option><option value="sun">sun</option><option value="moon">moon</option><option value="briefcase">briefcase</option><option value="lightbulb">lightbulb</option></select></label><label>Topic<input class="input" name="topic" placeholder="What is this channel for?"></label><label>Colour<select class="input" name="color"><option value="green">Green</option><option value="rose">Rose</option><option value="lilac">Lilac</option><option value="peach">Peach</option><option value="sky">Sky</option><option value="gold">Gold</option></select></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Create</button></div></form></dialog>
+<dialog id="rprojDialog"><div class="dialog-head"><h2>Add research project</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="rproj"><label>Title<input class="input" name="title" required></label><label>Stage<select class="input" name="stage"><option>Idea</option><option>Reading</option><option>Planning</option><option>Doing</option><option>Writing</option></select></label><label>Note<input class="input" name="note"></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Add</button></div></form></dialog>
+<dialog id="eventDialog"><div class="dialog-head"><h2>Add event or appointment</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="event"><label>What's happening?<input class="input" name="title" required></label><label>Type<select class="input" name="type"><option>Campus event</option><option>Appointment</option><option>Personal</option><option>Community</option><option>Family</option></select></label><label>Date<input class="input" name="date" type="date" required></label><label>Time<input class="input" name="time" type="time"></label><label>Place or link<input class="input" name="place"></label><label>Note<textarea class="input" name="note" rows="2"></textarea></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="personDialog"><div class="dialog-head"><h2>Add a person</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="person"><label>Name<input class="input" name="name" required></label><label>Group<select class="input" name="group"><option>Family</option><option>Friends &amp; mentors</option></select></label><label>Relationship<input class="input" name="relation" required placeholder="e.g. Sister, Mentor, Best friend"></label><label>Icon<select class="input" name="emoji"><option value="flower">flower</option><option value="heart">heart</option><option value="sparkles">sparkles</option><option value="star">star</option><option value="book-open">book open</option><option value="flask-conical">flask conical</option><option value="microscope">microscope</option><option value="leaf">leaf</option><option value="graduation-cap">graduation cap</option><option value="file-text">file text</option><option value="flag">flag</option><option value="target">target</option><option value="users">users</option><option value="user-round">user round</option><option value="house">house</option><option value="calendar-days">calendar days</option><option value="mail">mail</option><option value="coffee">coffee</option><option value="droplet">droplet</option><option value="salad">salad</option><option value="apple">apple</option><option value="cake">cake</option><option value="shield-check">shield check</option><option value="globe">globe</option><option value="factory">factory</option><option value="music">music</option><option value="sun">sun</option><option value="moon">moon</option><option value="briefcase">briefcase</option><option value="lightbulb">lightbulb</option></select></label><label>Birthday (MM-DD)<input class="input" name="birthday" pattern="\d\d-\d\d" placeholder="e.g. 07-21"></label><label>Check in every (days)<input class="input" name="every" type="number" min="1" value="14"></label><label>Note<input class="input" name="note" placeholder="Something to remember"></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="famDialog"><div class="dialog-head"><h2>Family task or plan</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="famtask"><label>What?<input class="input" name="title" required></label><label>With / for whom<input class="input" name="who" placeholder="e.g. Mama"></label><label>Date<input class="input" name="due" type="date"></label><label>Note<input class="input" name="note"></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="dreamDialog"><div class="dialog-head"><h2>Add a dream</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="dream"><label>Dream<input class="input" name="title" required></label><label>Icon<select class="input" name="emoji"><option value="flower">flower</option><option value="heart">heart</option><option value="sparkles" selected>sparkles</option><option value="star">star</option><option value="book-open">book open</option><option value="flask-conical">flask conical</option><option value="microscope">microscope</option><option value="leaf">leaf</option><option value="graduation-cap">graduation cap</option><option value="file-text">file text</option><option value="flag">flag</option><option value="target">target</option><option value="users">users</option><option value="user-round">user round</option><option value="house">house</option><option value="calendar-days">calendar days</option><option value="mail">mail</option><option value="coffee">coffee</option><option value="droplet">droplet</option><option value="salad">salad</option><option value="apple">apple</option><option value="cake">cake</option><option value="shield-check">shield check</option><option value="globe">globe</option><option value="factory">factory</option><option value="music">music</option><option value="sun">sun</option><option value="moon">moon</option><option value="briefcase">briefcase</option><option value="lightbulb">lightbulb</option></select></label><label>Category<select class="input" name="category"><option>Career</option><option>Education</option><option>Family</option><option>Travel</option><option>Health</option><option>Creative</option><option>Giving back</option></select></label><label>Target year<input class="input" name="year" type="number" min="2026" value="2030"></label><label>Why it matters<input class="input" name="why"></label><label>First small step<input class="input" name="nextStep"></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="ambDialog"><div class="dialog-head"><h2>Add an ambition</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="ambition"><label>Ambition<input class="input" name="title" required></label><label>Horizon<select class="input" name="horizon"><option>This semester</option><option>1 year</option><option>3 years</option><option>5 years</option><option>10 years</option></select></label><label>Steps (one per line)<textarea class="input" name="steps" rows="4"></textarea></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="contribDialog"><div class="dialog-head"><h2>Add a contribution</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="contrib"><label>Type<select class="input" name="type"><option>Project</option><option>Volunteering</option></select></label><label>Name<input class="input" name="title" required></label><label>Your role / next step<input class="input" name="role" required></label><label>Date<input class="input" name="date" type="date"></label><label>Hours (volunteering)<input class="input" name="hours" type="number" min="0" step="0.5" value="2"></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+<dialog id="skillDialog"><div class="dialog-head"><h2>Add a skill</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="skill"><label>Skill<input class="input" name="title" required></label><label>Next small practice<input class="input" name="next" required></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Add</button></div></form></dialog>
+<dialog id="picnicDialog"><div class="dialog-head"><h2>Plan a picnic</h2><button class="btn small" data-close>Close</button></div><form class="form-grid" data-form="picnic"><label>Plan name<input class="input" name="title" required></label><label>Date<input class="input" name="date" type="date" required></label><label>Bring / remember<textarea class="input" name="note" rows="2"></textarea></label><div class="form-actions"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary">Save</button></div></form></dialog>
+
+<!-- ============ DEMO DATA (edit me). Dates: YYYY-MM-DD, or +N / -N days from today, or mNN = day NN of this month ============ -->
+<script type="application/xml" id="demo-data">
+<studentWorkspace>
+  <profile name="Zawadi" program="Food Science" term="Semester 2 · 2026"/>
+  <login username="demo" password="fieldnotes"/>
+  <units>
+    <unit code="FSC 214" title="Food Chemistry" detail="Composition, reactions and functionality" color="green" icon="droplet" lecturer="Dr. Mwangi" credits="3" progress="55"/>
+    <unit code="FSC 222" title="Food Microbiology" detail="Microbes, safety and preservation" color="rose" icon="bug" lecturer="Prof. Achieng" credits="3" progress="48"/>
+    <unit code="FSC 231" title="Food Processing" detail="Unit operations and process design" color="sky" icon="cherry" lecturer="Dr. Otieno" credits="3" progress="40"/>
+    <unit code="NUT 205" title="Human Nutrition" detail="Nutrients, health and food systems" color="peach" icon="salad" lecturer="Dr. Wambui" credits="2" progress="62"/>
+    <unit code="FSC 240" title="Sensory and Quality Assurance" detail="Sensory panels, QA and standards" color="lilac" icon="cake" lecturer="Ms. Njeri" credits="2" progress="30"/>
+  </units>
+  <pastUnits>
+    <unit code="FSC 101" title="Intro to Food Science" detail="Foundations of the field" color="rose" icon="apple" lecturer="Dr. Kamau" credits="3" progress="100" sem="Semester 1 · 2026"/>
+    <unit code="CHE 110" title="General Chemistry" detail="Atoms, bonds and reactions" color="lilac" icon="flask-conical" lecturer="Prof. Odhiambo" credits="3" progress="100" sem="Semester 1 · 2026"/>
+    <unit code="BIO 120" title="Cell Biology" detail="Cells, organelles and metabolism" color="sky" icon="microscope" lecturer="Ms. Wanjiru" credits="3" progress="100" sem="Semester 1 · 2026"/>
+  </pastUnits>
+  <taskCats><o name="Study"/><o name="Research"/><o name="Personal"/><o name="Family"/><o name="Wellbeing"/><o name="Skills"/></taskCats>
+  <assessTypes><o name="Assignment"/><o name="Lab report"/><o name="CAT"/><o name="Exam"/><o name="Quiz"/></assessTypes>
+  <eventTypes><o name="Campus event"/><o name="Appointment"/><o name="Personal"/><o name="Community"/><o name="Family"/></eventTypes>
+  <dreamCats><o name="Career"/><o name="Education"/><o name="Family"/><o name="Travel"/><o name="Health"/><o name="Creative"/><o name="Giving back"/></dreamCats>
+  <postKinds><o name="Question"/><o name="Idea"/><o name="Source"/><o name="Experiment"/><o name="Data"/><o name="Reflection"/></postKinds>
+  <txCats><o name="Allowance"/><o name="Tutoring"/><o name="Food"/><o name="Transport"/><o name="Phone and data"/><o name="Study supplies"/><o name="Personal care"/><o name="Social"/></txCats>
+  <assessments>
+    <assessment id="a1" type="Assignment" unit="FSC 214" title="Water activity and shelf-life brief" date="+3" status="In progress" priority="high"/>
+    <assessment id="a2" type="Lab report" unit="FSC 222" title="Microbial growth curve report" date="+7" status="Not started" priority="high"/>
+    <assessment id="a3" type="CAT" unit="FSC 231" title="CAT 2: thermal processing" date="+9" status="Upcoming" priority="medium"/>
+    <assessment id="a4" type="Assignment" unit="NUT 205" title="Dietary recall analysis" date="+13" status="In progress" priority="medium"/>
+    <assessment id="a5" type="CAT" unit="FSC 214" title="CAT 2: proteins and enzymes" date="+15" status="Upcoming" priority="high"/>
+    <assessment id="a6" type="Assignment" unit="FSC 240" title="Triangle test write-up" date="+10" status="Not started" priority="medium"/>
+    <assessment id="a7" type="Exam" unit="FSC 222" title="End-of-semester exam" date="+21" status="Upcoming" priority="high"/>
+  </assessments>
+  <tasks>
+    <task id="t1" unit="FSC 214" category="Study" priority="high" done="false" due="+1" title="Review water activity lecture notes" notes="Focus on sorption isotherms. Redo the two tutorial questions without looking."/>
+    <task id="t2" unit="FSC 222" category="Study" priority="high" done="false" due="+2" title="Outline microbial growth curve report" notes="Sections: aim, method, plot of 4 phases, discussion, 5 references."/>
+    <task id="t3" unit="FSC 231" category="Study" priority="medium" done="false" due="+4" title="Sketch thermal process flow diagram" notes="Label critical control points. Ask Dr. Otieno about F-value."/>
+    <task id="t4" unit="NUT 205" category="Study" priority="medium" done="false" due="+5" title="Enter 24-hour dietary recall data" notes=""/>
+    <task id="t5" unit="FSC 240" category="Study" priority="low" done="false" due="+8" title="Read triangle test method" notes="Check how many panellists are needed."/>
+    <task id="t6" unit="General" category="Family" priority="medium" done="false" due="+1" title="Call Mama" notes="Ask about Cucu's clinic visit."/>
+    <task id="t7" unit="General" category="Research" priority="low" done="false" due="+6" title="Save 3 sources on shelf-life of fruit juices" notes="Use Google Scholar and note them in #shelf-life."/>
+    <task id="t8" unit="General" category="Wellbeing" priority="low" done="true" due="-1" title="Take a walk after class" notes=""/>
+  </tasks>
+  <notes>
+    <note id="n1" title="Ask lecturer" text="Can we use fresh vs processed samples for the lab?" color="gold"/>
+    <note id="n2" title="Remember" text="Water bottle + lab coat on Thursday." color="rose"/>
+  </notes>
+  <labProjects>
+    <labProject id="lp1" title="Shelf-life mini investigation" stage="Planning" note="Pick a product, define storage conditions, decide what to measure." progress="25"/>
+    <labProject id="lp2" title="Microbiology lab report" stage="Data and notes" note="Plot the growth phases, describe the pattern, cite sources." progress="45"/>
+    <labProject id="lp3" title="Nutrition recall analysis" stage="Next: interpretation" note="Summarise the recall, compare with guidelines, note limitations." progress="30"/>
+  </labProjects>
+  <learningGoals>
+    <learningGoal id="g1" title="Understand thermal processing" area="Food Processing" practice="Sketch one process flow and label critical steps" progress="35"/>
+    <learningGoal id="g2" title="Grow confidence in scientific writing" area="Food Microbiology" practice="Draft one clear results paragraph" progress="50"/>
+    <learningGoal id="g3" title="Learn sensory evaluation" area="Sensory and QA" practice="Write a structured comparison of two foods" progress="20"/>
+  </learningGoals>
+  <channels>
+    <channel id="c1" icon="shield-check" name="food-safety" topic="Hazards, HACCP and pathogens in local foods" color="rose"/>
+    <channel id="c2" icon="hourglass" name="shelf-life" topic="Water activity, storage and spoilage" color="green"/>
+    <channel id="c3" icon="flask-conical" name="food-chemistry" topic="Proteins, enzymes, emulsions, browning" color="lilac"/>
+    <channel id="c4" icon="smile-plus" name="sensory-quality" topic="Panels, texture, flavour and consumer acceptance" color="peach"/>
+    <channel id="c5" icon="salad" name="nutrition-health" topic="Diets, fortification and public health" color="sky"/>
+    <channel id="c6" icon="recycle" name="food-waste-innovation" topic="Upcycling, low-cost processing and new products" color="gold"/>
+  </channels>
+  <posts>
+    <post id="r1" channel="c2" kind="Question" title="How does water activity change the shelf-life of dried mango?" date="-2" link="" status="" text="Compare dried mango at two moisture levels. What aw would make it stable at room temperature?"/>
+    <post id="r2" channel="c2" kind="Source" title="Reviews on water activity and spoilage" date="-1" link="https://scholar.google.com/" status="To read" text="Search: water activity shelf life fruit. Pick two review papers from the last five years."/>
+    <post id="r3" channel="c1" kind="Idea" title="Map HACCP hazards for street-vended juice" date="-4" link="" status="" text="Check raw material, washing water, ice and holding temperature. Could become a class mini-study."/>
+    <post id="r4" channel="c1" kind="Source" title="Codex general principles of food hygiene" date="-6" link="https://www.fao.org/fao-who-codexalimentarius/" status="Read" text="Useful for the HACCP seven principles. Good for citing definitions."/>
+    <post id="r5" channel="c4" kind="Experiment" title="Triangle test with two brands of yoghurt" date="-3" link="" status="" text="12 panellists, coded cups, rinse water between samples. Record the number who identify the odd sample."/>
+    <post id="r6" channel="c6" kind="Idea" title="Banana peel flour as a baking ingredient" date="-5" link="" status="" text="Explore particle size, colour and sensory acceptance. Needs a literature check on safety."/>
+    <post id="r7" channel="c3" kind="Reflection" title="Why does the Maillard reaction feel confusing?" date="-2" link="" status="" text="Draw the pathway as three stages and connect each to a baking example."/>
+  </posts>
+  <researchProjects>
+    <researchProject id="rp1" title="Shelf-life of dried mango" stage="Reading" note="Collect 5 sources" channel="c2"/>
+    <researchProject id="rp2" title="Street juice hazard map" stage="Idea" note="Pitch to lecturer" channel="c1"/>
+    <researchProject id="rp3" title="Yoghurt triangle test" stage="Doing" note="Run with study circle" channel="c4"/>
+    <researchProject id="rp4" title="Banana peel flour" stage="Planning" note="Draft method" channel="c6"/>
+  </researchProjects>
+  <sources>
+    <source title="Google Scholar" url="https://scholar.google.com/" desc="Search papers across publishers" icon="graduation-cap"/>
+    <source title="PubMed" url="https://pubmed.ncbi.nlm.nih.gov/" desc="Nutrition, safety and health studies" icon="dna"/>
+    <source title="DOAJ" url="https://doaj.org/" desc="Free peer-reviewed open-access journals" icon="lock-open"/>
+    <source title="AGRIS (FAO)" url="https://agris.fao.org/" desc="Agriculture and food science literature" icon="wheat"/>
+    <source title="Codex Alimentarius" url="https://www.fao.org/fao-who-codexalimentarius/" desc="International food standards" icon="scroll-text"/>
+    <source title="KEBS" url="https://www.kebs.org/" desc="Kenya Bureau of Standards" icon="map-pin"/>
+  </sources>
+  <researchQuestion question="Does lowering water activity extend the shelf-life of locally dried fruit?" hypothesis="Samples below aw 0.6 will show no mould growth for 8 weeks." method="Dry mango to two moisture levels, store at room temperature, check weekly." variables="Independent: moisture level. Dependent: mould, colour, aw. Control: pack type, storage place." next="Ask lecturer about access to a water activity meter."/>
+  <breathing>
+    <pattern id="b1" name="Box breathing" desc="Steady the nerves before a CAT or presentation" inhale="4" hold="4" exhale="4" hold2="4"/>
+    <pattern id="b2" name="4-7-8 wind-down" desc="Slow your mind before sleep" inhale="4" hold="7" exhale="8" hold2="0"/>
+    <pattern id="b3" name="Gentle long exhale" desc="Easy start when you feel tense" inhale="4" hold="0" exhale="6" hold2="0"/>
+    <pattern id="b4" name="Even 5-5" desc="Calm, balanced rhythm for focus" inhale="5" hold="0" exhale="5" hold2="0"/>
+  </breathing>
+  <grounding>
+    <step n="5" icon="eye" sense="things you can SEE" prompt="Look slowly around you"/>
+    <step n="4" icon="hand" sense="things you can TOUCH" prompt="Notice texture and temperature"/>
+    <step n="3" icon="ear" sense="things you can HEAR" prompt="Near sounds, then far sounds"/>
+    <step n="2" icon="wind" sense="things you can SMELL" prompt="Or two smells you like"/>
+    <step n="1" icon="smile-plus" sense="thing you can TASTE" prompt="Sip of water, or the taste in your mouth"/>
+  </grounding>
+  <pmr>
+    <step area="Hands and forearms" icon="hand" tense="Make tight fists" release="Let your fingers go soft and heavy"/>
+    <step area="Upper arms" icon="biceps-flexed" tense="Bend your elbows and tighten" release="Let your arms drop and warm"/>
+    <step area="Shoulders" icon="move-vertical" tense="Lift shoulders to your ears" release="Drop them and feel the weight leave"/>
+    <step area="Face and jaw" icon="smile" tense="Scrunch your face, clench gently" release="Unclench, soften your forehead and tongue"/>
+    <step area="Chest and belly" icon="activity" tense="Take a breath in and tighten your tummy" release="Breathe out and let go"/>
+    <step area="Legs" icon="footprints" tense="Press your thighs together and tighten" release="Let your legs flop and rest"/>
+    <step area="Feet" icon="footprints" tense="Curl your toes down" release="Spread and relax your toes"/>
+  </pmr>
+  <affirmations>
+    <a text="I am allowed to learn at my own pace."/>
+    <a text="One small step is still a step."/>
+    <a text="I belong in every room I'm learning to enter."/>
+    <a text="Rest is part of my work, not a reward for it."/>
+    <a text="I can ask for help and still be capable."/>
+    <a text="My curiosity is my strength."/>
+  </affirmations>
+  <gratitudePrompts>
+    <p text="Today I'm grateful for…"/>
+    <p text="Someone who made me smile recently…"/>
+    <p text="Something small I enjoyed today…"/>
+    <p text="A thing my body did for me today…"/>
+  </gratitudePrompts>
+  <moodLog>
+    <entry date="-3" mood="Okay"/>
+    <entry date="-2" mood="Stressed"/>
+    <entry date="-1" mood="Good"/>
+  </moodLog>
+  <gratitude>
+    <entry id="gr1" date="-1" text="My study circle shared their lecture notes."/>
+    <entry id="gr2" date="-2" text="A warm cup of tea after the lab."/>
+  </gratitude>
+  <careActions>
+    <action title="Drink a glass of water" detail="A small reset for body and attention" icon="droplet"/>
+    <action title="Step outside for five minutes" detail="No productivity goal required" icon="cloud-sun"/>
+    <action title="Message someone safe" detail="Connection can be a helpful first step" icon="mail"/>
+    <action title="Take one task off today's list" detail="Rest is allowed to be the right choice" icon="armchair"/>
+  </careActions>
+  <people>
+    <person id="p1" group="Family" name="Mama" relation="Mother" emoji="user-round" birthday="03-14" lastContact="-5" every="4" note="Loves a Sunday evening call. Ask about her shop."/>
+    <person id="p2" group="Family" name="Baba" relation="Father" emoji="user-round" birthday="09-02" lastContact="-9" every="10" note="Share one thing you learned this week."/>
+    <person id="p3" group="Family" name="Kevin" relation="Younger brother" emoji="user-round" birthday="12-01" lastContact="-2" every="7" note="In high school. Encourage him with his science projects."/>
+    <person id="p4" group="Family" name="Cucu" relation="Grandmother" emoji="user-round" birthday="05-19" lastContact="-16" every="14" note="Visit in December. Bring her a gift."/>
+    <person id="p5" group="Friends &amp; mentors" name="Naima" relation="Best friend" emoji="user-round" birthday="08-11" lastContact="-3" every="7" note="Plan a picnic."/>
+    <person id="p6" group="Friends &amp; mentors" name="Faith" relation="Study circle" emoji="user-round" birthday="10-27" lastContact="-1" every="5" note="CAT revision partner."/>
+    <person id="p7" group="Friends &amp; mentors" name="Dr. Achieng" relation="Mentor" emoji="user-round" birthday="" lastContact="-21" every="30" note="Ask about research opportunities and postgraduate paths."/>
+  </people>
+  <familyTasks>
+    <familyTask id="f1" title="Call Mama" who="Mama" due="+1" done="false" note="Ask about Cucu's clinic visit."/>
+    <familyTask id="f2" title="Plan December visit home" who="Whole family" due="+12" done="false" note="Check transport costs and dates."/>
+    <familyTask id="f3" title="Help Kevin with his science fair idea" who="Kevin" due="+6" done="false" note="Simple food-science experiment with fruit browning."/>
+    <familyTask id="f4" title="Send contribution for family event" who="Baba" due="+8" done="false" note=""/>
+  </familyTasks>
+  <occasions>
+    <occasion id="oc1" title="Family Christmas gathering" date="2026-12-24"/>
+    <occasion id="oc2" title="New Year family prayers" date="2027-01-01"/>
+  </occasions>
+  <dreams>
+    <dream id="d1" emoji="factory" title="Start a food-innovation company" category="Career" year="2032" why="Turn local fruits into safe, affordable products." nextStep="Interview one small food producer this month." progress="10"/>
+    <dream id="d2" emoji="graduation-cap" title="Do a Master's in Food Science" category="Education" year="2029" why="Go deeper into food safety and processing." nextStep="List 5 programmes and their deadlines." progress="15"/>
+    <dream id="d3" emoji="house" title="Build a home for my family" category="Family" year="2035" why="Give Mama and Cucu comfort and security." nextStep="Open a dedicated savings pot." progress="5"/>
+    <dream id="d4" emoji="file-text" title="Publish my first research paper" category="Education" year="2028" why="Add a Kenyan voice to food science." nextStep="Ask Dr. Achieng about a joint project." progress="12"/>
+    <dream id="d5" emoji="milk" title="Travel to learn cheese science" category="Travel" year="2030" why="Curiosity, culture and good food." nextStep="Find one summer school or short course." progress="3"/>
+  </dreams>
+  <ambitions>
+    <ambition id="am1" title="Finish the semester strong" horizon="This semester" icon="book-open"/>
+    <ambition id="am2" title="Join a university research project" horizon="1 year" icon="microscope"/>
+    <ambition id="am3" title="Graduate with honours" horizon="3 years" icon="graduation-cap"/>
+    <ambition id="am4" title="Work in food safety or product development" horizon="5 years" icon="shield-check"/>
+    <ambition id="am5" title="Lead my own food venture" horizon="10 years" icon="globe"/>
+  </ambitions>
+  <ambitionSteps>
+    <step id="s1" ambition="am1" text="Submit all assignments on time" done="false"/>
+    <step id="s2" ambition="am1" text="Rest properly before exams" done="false"/>
+    <step id="s3" ambition="am2" text="Meet a lecturer about research" done="false"/>
+    <step id="s4" ambition="am2" text="Build a lab notebook habit" done="true"/>
+    <step id="s5" ambition="am3" text="Keep a steady study routine" done="false"/>
+    <step id="s6" ambition="am4" text="Do an internship in a food company" done="false"/>
+    <step id="s7" ambition="am5" text="Save, learn, and find co-founders" done="false"/>
+  </ambitionSteps>
+  <values>
+    <value title="Curiosity" color="lilac"/><value title="Family" color="rose"/><value title="Kindness" color="green"/><value title="Integrity" color="sky"/><value title="Growth" color="peach"/><value title="Faith and peace" color="gold"/>
+  </values>
+  <misc supportNotes="" futureLetter=""/>
+  <events>
+    <event id="e1" type="Campus event" title="Food Innovation Club catch-up" date="+1" time="15:00" place="Food Science common room" note="Bring one low-cost food waste idea."/>
+    <event id="e2" type="Appointment" title="Academic adviser check-in" date="+2" time="10:30" place="Faculty office" note="Ask about next semester's electives."/>
+    <event id="e3" type="Personal" title="Study circle and tea" date="+3" time="16:00" place="Library courtyard" note="Review CAT topics together."/>
+    <event id="e4" type="Community" title="Student food fair" date="+10" time="11:00" place="Main campus lawn" note="Go with a friend; enjoy the demos."/>
+  </events>
+  <volunteering>
+    <contribution id="v1" title="Campus food pantry sorting" role="Sort and pack student food parcels" date="+4" hours="3"/>
+    <contribution id="v2" title="Community nutrition demo" role="Help prepare a food-label activity" date="+11" hours="2"/>
+  </volunteering>
+  <communityProjects>
+    <project id="cp1" title="Food waste ideas club" stage="Active" role="Idea lead" note="Collect low-cost ideas for reducing campus food waste." progress="30"/>
+    <project id="cp2" title="Women in STEM circle" stage="Active" role="Member" note="Monthly meet-up and peer mentoring." progress="60"/>
+  </communityProjects>
+  <skills>
+    <skill title="Food safety and HACCP" next="Map hazards for one familiar food process" progress="40"/>
+    <skill title="Sensory evaluation" next="Write a short, structured tasting note" progress="25"/>
+    <skill title="Data skills" next="Make a clear chart from a small class dataset" progress="35"/>
+    <skill title="Scientific writing" next="Write a one-page literature summary" progress="30"/>
+  </skills>
+  <opportunities>
+    <opportunity id="o1" title="Tutor first-year biology" kind="Peer tutoring" estimate="1500" unit="per week" skills="Explaining concepts, patience" note="Explore through a campus noticeboard; agree on scope and pay first."/>
+    <opportunity id="o2" title="Food-science explainer content" kind="Creative project" estimate="2500" unit="per project" skills="Food knowledge, writing, photos" note="Build a sample post or short reel for a portfolio."/>
+    <opportunity id="o3" title="Supervised campus survey support" kind="Research support" estimate="1000" unit="per session" skills="Careful data collection" note="Ask a lecturer about approved opportunities; never pay to apply."/>
+  </opportunities>
+  <picnics>
+    <picnic title="End-of-week green-space picnic" date="+4" note="Check weather; bring water, snacks and a blanket."/>
+  </picnics>
+  <hobbies>
+    <hobby title="Trying new recipes" detail="Notice texture, aroma and flavour" icon="cooking-pot"/>
+    <hobby title="Nature walks" detail="Fresh air and a change of scenery" icon="leaf"/>
+    <hobby title="Music and playlists" detail="A small joy for study breaks" icon="music"/>
+  </hobbies>
+  <transactions currency="KES" savingsGoal="5000">
+    <transaction id="m1" kind="Income" title="Monthly support" category="Allowance" amount="12000" date="m03"/>
+    <transaction id="m2" kind="Income" title="Biology tutoring" category="Tutoring" amount="3500" date="m12"/>
+    <transaction id="m3" kind="Expense" title="Meals and groceries" category="Food" amount="3500" date="m05"/>
+    <transaction id="m4" kind="Expense" title="Matatu and campus travel" category="Transport" amount="1600" date="m08"/>
+    <transaction id="m5" kind="Expense" title="Mobile data" category="Phone and data" amount="700" date="m10"/>
+    <transaction id="m6" kind="Expense" title="Lab notebook and printing" category="Study supplies" amount="950" date="m16"/>
+    <transaction id="m7" kind="Expense" title="Personal care" category="Personal care" amount="850" date="m20"/>
+    <transaction id="m8" kind="Expense" title="Coffee with a friend" category="Social" amount="600" date="m23"/>
+  </transactions>
+</studentWorkspace>
+</script>
+
+<script>
+(()=>{'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const xmlText=$('#demo-data').textContent.trim();
+const xml=new DOMParser().parseFromString(xmlText,'application/xml');
+if(xml.querySelector('parsererror')){document.body.innerHTML='<p style="padding:30px">There is a problem with the embedded XML demo data.</p>';return}
+
+/* ---------- dates ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const today=new Date();today.setHours(0,0,0,0);
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const rel=s=>{if(!s)return '';if(/^[+-]\d+$/.test(s))return ds(addDays(+s));const m=/^m(\d+)$/.exec(s);if(m)return ds(new Date(today.getFullYear(),today.getMonth(),Math.min(+m[1],today.getDate())));return s};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(s,o={weekday:'short',month:'short',day:'numeric'})=>{const d=pd(s);return d?new Intl.DateTimeFormat('en',o).format(d):''};
+const todayS=ds(today),diff=(a,b)=>Math.round((a-b)/864e5);
+const kes=n=>'KES '+new Intl.NumberFormat('en-KE',{maximumFractionDigits:0}).format(Math.round(n||0));
+const id=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+/* ---------- parse XML ---------- */
+const all=sel=>[...xml.querySelectorAll(sel)];
+const group=(g,i,o={})=>all(`${g} > ${i}`).map(n=>{const r={};for(const a of n.attributes)r[a.name]=a.value;(o.num||[]).forEach(k=>{if(k in r)r[k]=+r[k]});(o.bool||[]).forEach(k=>{if(k in r)r[k]=r[k]==='true'});(o.date||[]).forEach(k=>{if(k in r)r[k]=rel(r[k])});return r});
+const one=sel=>{const n=xml.querySelector(sel),r={};if(n)for(const a of n.attributes)r[a.name]=a.value;return r};
+const profile=one('profile'),login=one('login');
+const data={
+ units:group('units','unit',{num:['credits','progress']}),
+ assessments:group('assessments','assessment',{date:['date']}),
+ tasks:group('tasks','task',{bool:['done'],date:['due']}),
+ notes:group('notes','note'),
+ labProjects:group('labProjects','labProject',{num:['progress']}),
+ learningGoals:group('learningGoals','learningGoal',{num:['progress']}),
+ channels:group('channels','channel'),
+ posts:group('posts','post',{date:['date']}),
+ researchProjects:group('researchProjects','researchProject'),
+ rq:one('researchQuestion'),
+ moodLog:group('moodLog','entry',{date:['date']}),
+ gratitude:group('gratitude','entry',{date:['date']}),
+ people:group('people','person',{date:['lastContact'],num:['every']}),
+ familyTasks:group('familyTasks','familyTask',{bool:['done'],date:['due']}),
+ occasions:group('occasions','occasion',{date:['date']}),
+ dreams:group('dreams','dream',{num:['progress','year']}),
+ ambitions:group('ambitions','ambition'),
+ ambitionSteps:group('ambitionSteps','step',{bool:['done']}),
+ misc:one('misc'),
+ events:group('events','event',{date:['date']}),
+ volunteering:group('volunteering','contribution',{date:['date'],num:['hours']}),
+ communityProjects:group('communityProjects','project',{num:['progress']}),
+ skills:group('skills','skill',{num:['progress']}),
+ opportunities:group('opportunities','opportunity',{num:['estimate']}),
+ picnics:group('picnics','picnic',{date:['date']}),
+ transactions:group('transactions','transaction',{date:['date'],num:['amount']}),
+ savingsGoal:+(xml.querySelector('transactions')?.getAttribute('savingsGoal')||0),
+ capacity:3,pastUnits:group('pastUnits','unit',{num:['credits','progress']}),taskCats:group('taskCats','o'),assessTypes:group('assessTypes','o'),eventTypes:group('eventTypes','o'),dreamCats:group('dreamCats','o'),postKinds:group('postKinds','o'),txCats:group('txCats','o'),
+ saved:[]
+};
+const cfg={
+ breathing:group('breathing','pattern',{num:['inhale','hold','exhale','hold2']}),
+ grounding:group('grounding','step',{num:['n']}),
+ pmr:group('pmr','step'),
+ affirmations:group('affirmations','a'),
+ prompts:group('gratitudePrompts','p'),
+ care:group('careActions','action'),
+ hobbies:group('hobbies','hobby'),
+ values:group('values','value'),
+ sources:group('sources','source')
+};
+const KEY='fieldnotes-v3',AUTH='fieldnotes-auth';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');Object.keys(data).forEach(k=>{if(k in s)data[k]=s[k]})}catch{}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({...data,__x:{cfg,profile}}))}catch{}};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}').__x;if(s){Object.assign(cfg,s.cfg||{});Object.assign(profile,s.profile||{})}}catch{}
+const ui={ch:null,fStatus:'open',fPrio:'all',fUnit:'all',fView:'list',aUnit:'all',breath:'b1',pmr:0,affirm:0,gprompt:0,quietMin:5};
+
+/* ---------- helpers ---------- */
+const ICONS=new Set(["activity", "apple", "armchair", "arrow-right", "battery-medium", "biceps-flexed", "book-open", "briefcase", "bug", "cake", "calendar-days", "chart-column", "check", "cherry", "chevron-left", "circle-check", "circle-help", "cloud", "cloud-lightning", "cloud-sun", "coffee", "compass", "cooking-pot", "dna", "download", "droplet", "ear", "eye", "factory", "file-text", "flag", "flame", "flask-conical", "flower", "flower-2", "footprints", "gift", "globe", "graduation-cap", "hand", "handshake", "heart", "heart-handshake", "hourglass", "house", "leaf", "lightbulb", "link", "lock-open", "log-out", "mail", "map-pin", "message-circle", "microscope", "milk", "mirror-round", "moon", "move-vertical", "music", "package", "pause", "pencil", "phone", "piggy-bank", "pin", "play", "rainbow", "receipt", "recycle", "refresh-cw", "rotate-ccw", "salad", "scale", "scroll-text", "search", "shield-check", "shopping-basket", "smile", "smile-plus", "sparkles", "square", "star", "stethoscope", "sun", "target", "trash-2", "tree-pine", "trending-up", "undo-2", "user-round", "users", "wallet", "wheat", "wind", "wrench"]);
+const ic=(n,d='pin')=>`<svg class="i" aria-hidden="true"><use href="#i-${ICONS.has(n)?n:d}"/></svg>`;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
+const U=c=>data.units.find(u=>u.code===c)||data.pastUnits.find(u=>u.code===c)||{code:c||'General',title:c||'General',icon:'pin',color:'gray'};
+const unitBadge=c=>{const u=U(c);return `<span class="badge c-${esc(u.color)}">${esc(u.code)}</span>`};
+const PR={high:['High','c-rose'],medium:['Normal','c-peach'],low:['Low','c-green']},PO={high:0,medium:1,low:2};
+const prBadge=p=>`<span class="badge ${PR[p]?.[1]||'c-gray'}">${PR[p]?.[0]||p}</span>`;
+const typeBadge=t=>/CAT|Exam|Quiz|Test/.test(t)?'c-rose':/Lab/.test(t)?'c-sky':/Assign/.test(t)?'c-peach':'c-green';
+const ICON={CAT:'file-text',Exam:'file-text',Assignment:'pencil','Lab report':'microscope',Appointment:'stethoscope','Campus event':'graduation-cap',Community:'handshake',Personal:'heart',Volunteering:'leaf',Picnic:'shopping-basket',Birthday:'gift',Family:'users',Occasion:'tree-pine'};
+const empty=m=>`<div class="empty"><svg viewBox="0 0 80 60"><circle cx="58" cy="16" r="9" fill="#fbd9e6"/><path d="M0 60Q25 28 45 48T80 40V60Z" fill="#ead3f3"/><path d="M20 60c-2-14 3-24 14-30 2 14-3 24-14 30z" fill="#a06cc4" opacity=".7"/></svg>${m}</div>`;
+const sortTasks=a=>[...a].sort((x,y)=>PO[x.priority]-PO[y.priority]||(x.due||'9').localeCompare(y.due||'9'));
+const openTasks=()=>data.tasks.filter(t=>!t.done);
+const bar=(v,cls='')=>`<div class="progress ${cls}"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div>`;
+const nextBday=m=>{if(!/^\d\d-\d\d$/.test(m||''))return null;const[mm,dd]=m.split('-').map(Number);let d=new Date(today.getFullYear(),mm-1,dd);if(d<today)d=new Date(today.getFullYear()+1,mm-1,dd);return ds(d)};
+const contact=p=>{const since=diff(today,pd(p.lastContact)||today),ratio=since/(p.every||14);return{since,cls:ratio>=1?'c-rose':ratio>=.7?'c-peach':'c-green',label:ratio>=1?'Time to reach out':ratio>=.7?'Soon':'All good',due:ratio>=1}};
+
+/* ---------- agenda ---------- */
+function agenda(){
+ const a=[];
+ data.events.forEach(e=>a.push({coll:'events',id:e.id,date:e.date,time:e.time,type:e.type,title:e.title,meta:[e.place,e.note].filter(Boolean).join(' · ')}));
+ data.assessments.forEach(x=>a.push({coll:'assessments',id:x.id,date:x.date,type:x.type,title:x.title,meta:U(x.unit).title+' · deadline'}));
+ data.volunteering.forEach(v=>a.push({coll:'volunteering',id:v.id,date:v.date,type:'Volunteering',title:v.title,meta:v.role}));
+ data.picnics.forEach(p=>a.push({date:p.date,type:'Picnic',title:p.title,meta:p.note}));
+ data.occasions.forEach(o=>a.push({coll:'occasions',id:o.id,date:o.date,type:'Occasion',title:o.title,meta:'Family occasion'}));
+ data.familyTasks.filter(f=>!f.done&&f.due).forEach(f=>a.push({date:f.due,type:'Family',title:f.title,meta:f.who}));
+ data.people.forEach(p=>{const b=nextBday(p.birthday);if(b&&diff(pd(b),today)<=45)a.push({date:b,type:'Birthday',title:p.name+"'s birthday",meta:p.relation})});
+ return a.filter(x=>x.date&&x.date>=todayS).sort((x,y)=>x.date.localeCompare(y.date)||(x.time||'').localeCompare(y.time||''));
+}
+const agendaRow=a=>`<div class="agenda"><div class="atime">${fmt(a.date)}${a.time?'<br>'+esc(a.time):''}</div><div class="emoji-box" style="width:34px;height:34px;flex-basis:34px;font-size:16px">${ic(ICON[a.type],'pin')}</div><div class="row-main"><div class="atype">${esc(a.type)}</div><div class="atitle">${esc(a.title)}</div><div class="ameta">${esc(a.meta||'')}</div></div>${a.coll?`<button class="x" data-edit="${a.coll}:${esc(a.id)}"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg></button><button class="x" data-rm="${a.coll}:${esc(a.id)}">×</button>`:''}</div>`;
+const stat=(ico,cls,l,v,f)=>`<div class="stat"><span class="sico ${cls}">${ic(ico)}</span><div><div class="sl">${l}</div><div class="sv">${v}</div><div class="sf">${f}</div></div></div>`;
+const MOODS=[['sun','Good'],['cloud-sun','Okay'],['cloud','Low'],['cloud-lightning','Stressed'],['moon','Tired']];
+const todayMood=()=>data.moodLog.find(m=>m.date===todayS)?.mood||'';
+
+/* ---------- renders ---------- */
+function fillUnitSelects(){$$('select[data-units]').forEach(s=>{const cur=s.value,m=s.dataset.units;s.innerHTML=(m==='all'?'<option value="all">All units</option>':'')+data.units.map(u=>`<option value="${esc(u.code)}">${esc(u.code)} · ${esc(u.title)}</option>`).join('')+(m!=='plain'?'<option value="General">General (no unit)</option>':'');if([...s.options].some(o=>o.value===cur))s.value=cur})}
+
+function renderHome(){
+ const h=new Date().getHours();
+ $('#heroEyebrow').textContent=new Intl.DateTimeFormat('en',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(today).toUpperCase();
+ $('#heroTitle').textContent=`${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}, ${profile.name||'friend'}`;
+ const ag=agenda(),wk=ds(addDays(7)),weekItems=ag.filter(a=>a.date<wk).length;
+ const exams=data.assessments.filter(a=>/CAT|Exam|Quiz|Test/.test(a.type)&&a.date>=todayS).length;
+ const reach=data.people.filter(p=>contact(p).due).length;
+ $('#homeStats').innerHTML=stat('circle-check','c-green','Open tasks',openTasks().length,'across all units')+stat('calendar-days','c-lilac','Next 7 days',weekItems,'dates to keep close')+stat('file-text','c-rose','CATs &amp; exams',exams,'small review blocks')+stat('users','c-peach','To reach out',reach,'people to check in on')+stat('flower','c-sky','Mood today',todayMood()||'—','private check-in');
+ $('#homeFocus').innerHTML=sortTasks(openTasks()).slice(0,3).map(t=>`<div class="row"><span class="emoji-box ${'c-'+U(t.unit).color}">${ic(U(t.unit).icon)}</span><div class="row-main"><div class="rt">${esc(t.title)}</div><div class="rs">${esc(U(t.unit).title)}${t.due?' · due '+fmt(t.due):''}</div></div>${prBadge(t.priority)}</div>`).join('')||empty('Nothing open. Enjoy the breathing space.');
+ $('#homeAgenda').innerHTML=ag.slice(0,4).map(agendaRow).join('')||empty('No upcoming dates yet.');
+ $('#homeUnits').innerHTML=data.units.map(u=>`<div class="row"><span class="emoji-box c-${esc(u.color)}">${ic(u.icon)}</span><div class="row-main"><div class="rt">${esc(u.title)} <span class="tiny muted">${u.progress}%</span></div>${bar(u.progress)}</div></div>`).join('');
+ $('#homeMood').innerHTML=MOODS.map(([i,l])=>`<button class="mood ${todayMood()===l?'sel':''}" data-mood="${l}">${ic(i)}<small>${l}</small></button>`).join('');
+ $('#homeAffirm').textContent=(cfg.affirmations[ui.affirm%cfg.affirmations.length]||{}).text||'';
+ $('#homePeople').innerHTML=[...data.people].sort((a,b)=>contact(b).since/b.every-contact(a).since/a.every).slice(0,3).map(p=>`<div class="row"><span class="avatar-lg c-rose" style="width:38px;height:38px;flex-basis:38px;font-size:19px">${ic(p.emoji)}</span><div class="row-main"><div class="rt">${esc(p.name)}</div><div class="rs">${contact(p).since} days since last contact</div></div><span class="badge ${contact(p).cls}">${contact(p).label}</span></div>`).join('')||empty('Add people you care about.');
+ const d=data.dreams[Math.floor(today.getDate())%Math.max(1,data.dreams.length)];
+ $('#homeDream').innerHTML=d?`<div class="dream c-lilac"><div class="big">${ic(d.emoji)}</div><h3>${esc(d.title)}</h3><div class="rs">${esc(d.category)} · by ${d.year}</div><div class="tiny">${esc(d.why)}</div>${bar(d.progress,'rose')}</div>`:empty('Add your first dream.');
+ $('#homeResearch').innerHTML=[...data.posts].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(p=>{const c=data.channels.find(c=>c.id===p.channel);return `<div class="row"><span class="emoji-box c-${esc(c?.color||'sky')}">${ic(KIND[p.kind],'pin')}</span><div class="row-main"><div class="rt">${esc(p.title)}</div><div class="rs"># ${esc(c?.name||'general')} · ${esc(p.kind)}</div></div></div>`}).join('')||empty('No notes yet.');
+}
+
+function renderStudy(){
+ const sorted=[...data.assessments].sort((a,b)=>a.date.localeCompare(b.date));
+ $('#cStudy').textContent=sorted.filter(a=>a.date>=todayS).length;
+ $('#unitCards').innerHTML=data.units.map(u=>{const nx=sorted.find(a=>a.unit===u.code&&a.date>=todayS),ot=openTasks().filter(t=>t.unit===u.code).length;return `<div class="ucard c-${esc(u.color)}"><div style="display:flex;justify-content:space-between"><span class="big">${ic(u.icon)}</span><span class="code">${esc(u.code)} · ${u.credits} cr</span></div><h3>${esc(u.title)}</h3><div class="rs">${esc(u.detail)}<br><svg class="i" aria-hidden="true"><use href="#i-user-round"/></svg> ${esc(u.lecturer||'')}</div>${bar(u.progress)}<div class="tiny muted">${u.progress}% through the unit</div><div class="tags">${nx?`<span class="badge ${typeBadge(nx.type)}">Next: ${esc(nx.type)} · ${fmt(nx.date,{month:'short',day:'numeric'})}</span>`:''}<span class="badge c-gray">${ot} open tasks</span></div><button class="btn small" data-unit-tasks="${esc(u.code)}" style="margin-top:8px">View tasks <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>`}).join('');
+ const row=a=>`<div class="row"><div class="datebox"><b>${pd(a.date)?.getDate()}</b><small>${fmt(a.date,{month:'short'})}</small></div><div class="row-main"><div class="rt">${esc(a.title)}</div><div class="rs">${esc(U(a.unit).title)} · ${fmt(a.date)}</div><div class="tags"><span class="badge ${typeBadge(a.type)}">${esc(a.type)}</span>${prBadge(a.priority)}</div></div><button class="x" data-del="assessments:${esc(a.id)}">×</button></div>`;
+ const ex=sorted.filter(a=>/CAT|Exam|Quiz|Test/.test(a.type)),as=sorted.filter(a=>!/CAT|Exam|Quiz|Test/.test(a.type)&&(ui.aUnit==='all'||a.unit===ui.aUnit));
+ $('#assignList').innerHTML=as.map(row).join('')||empty('No coursework here.');
+ $('#examList').innerHTML=ex.map(row).join('')||empty('No CATs or exams.');
+ const cal=weekStripHtml();$('#weekStrip').innerHTML=cal;
+ const gc=g=>`<div class="ucard c-green"><div class="code">${esc(g.area)} · ${g.progress}%</div><h3>${esc(g.title)}</h3><div class="rs">${esc(g.practice)}</div>${bar(g.progress)}<input type="range" min="0" max="100" value="${g.progress}" data-slide="learningGoals:${esc(g.id)}" style="accent-color:var(--green2)"></div>`;
+ $('#learnCards').innerHTML=data.learningGoals.map(gc).join('')||empty('Add a learning goal.');
+ $('#labCards').innerHTML=data.labProjects.map(p=>`<div class="ucard c-sky"><div class="code">${esc(p.stage)} · ${p.progress}%</div><h3><svg class="i" aria-hidden="true"><use href="#i-flask-conical"/></svg> ${esc(p.title)}</h3><div class="rs">${esc(p.note)}</div>${bar(p.progress)}<input type="range" min="0" max="100" value="${p.progress}" data-slide="labProjects:${esc(p.id)}"></div>`).join('');
+}
+function weekStripHtml(){return Array.from({length:7},(_,i)=>{const d=addDays(i),s=ds(d),n=agenda().filter(a=>a.date===s).length;return `<div class="day ${i===0?'today':''}"><small>${new Intl.DateTimeFormat('en',{weekday:'short'}).format(d)}</small><b>${d.getDate()}</b><div class="dots">${'<i></i>'.repeat(Math.min(n,3))}</div></div>`}).join('')}
+
+function taskRow(t){const od=!t.done&&t.due&&t.due<todayS;return `<div class="trow p-${esc(t.priority)} ${t.done?'done':''}"><input class="check" type="checkbox" data-task="${esc(t.id)}" ${t.done?'checked':''} aria-label="Done: ${esc(t.title)}"><div class="row-main"><div class="ttitle">${esc(t.title)}</div><div class="tmeta">${unitBadge(t.unit)}${prBadge(t.priority)}<span class="badge c-gray">${esc(t.category)}</span>${t.due?`<span class="badge ${od?'c-rose':'c-gray'}">${od?'Overdue · ':'Due '}${fmt(t.due,{month:'short',day:'numeric'})}</span>`:''}</div>${t.notes?`<div class="tnote"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg> ${esc(t.notes)}</div>`:''}<details class="tnotes"><summary>${t.notes?'Edit notes':'Add notes'}</summary><textarea class="input" rows="2" data-tasknote="${esc(t.id)}" placeholder="Notes…">${esc(t.notes||'')}</textarea></details></div><button class="x" data-del="tasks:${esc(t.id)}" aria-label="Delete task">×</button></div>`}
+function renderTodo(){
+ $('#cTodo').textContent=openTasks().length;
+ let list=data.tasks.filter(t=>(ui.fStatus==='all'||(ui.fStatus==='done')===t.done)&&(ui.fPrio==='all'||t.priority===ui.fPrio)&&(ui.fUnit==='all'||t.unit===ui.fUnit));
+ list=sortTasks(list);let html='';
+ if(ui.fView==='list')html=list.map(taskRow).join('');
+ else if(ui.fView==='unit')html=[...data.units.map(u=>u.code),'General'].map(c=>{const g=list.filter(t=>t.unit===c);return g.length?`<div class="group-h">${unitBadge(c)} ${esc(U(c).title)} <span class="muted tiny">${g.length}</span></div>${g.map(taskRow).join('')}`:''}).join('');
+ else html=['high','medium','low'].map(p=>{const g=list.filter(t=>t.priority===p);return g.length?`<div class="group-h">${prBadge(p)} priority <span class="muted tiny">${g.length}</span></div>${g.map(taskRow).join('')}`:''}).join('');
+ $('#taskList').innerHTML=html||empty('Nothing in this view. Add a task or change filters.');
+ $('#todoFocus').innerHTML=sortTasks(openTasks()).slice(0,3).map((t,i)=>`<div class="row"><span class="badge c-rose">0${i+1}</span><div class="row-main"><div class="rt">${esc(t.title)}</div><div class="rs">${esc(U(t.unit).title)}${t.due?' · '+fmt(t.due):''}</div></div></div>`).join('')||empty('All clear.');
+ $('#todoUnits').innerHTML=[...data.units.map(u=>u.code),'General'].map(c=>{const a=data.tasks.filter(t=>t.unit===c);if(!a.length)return '';const d=a.filter(t=>t.done).length;return `<div class="row"><span class="emoji-box c-${U(c).color}">${ic(U(c).icon)}</span><div class="row-main"><div class="rt">${esc(U(c).title)} <span class="tiny muted">${d}/${a.length} done</span></div>${bar(d/a.length*100)}</div></div>`}).join('')||empty('No tasks yet.');
+ $('#capacity').value=data.capacity;const msgs=['Plenty of room. Good time to start something new.','A comfortable week. Keep your rest blocks.','Balanced. Pick one priority at a time.','Quite full. Move one thing to another day.','Very full. Ask for help, and protect sleep.'];$('#capMsg').textContent=msgs[data.capacity-1];
+ $('#notesBoard').innerHTML=data.notes.map(n=>`<div class="sticky c-${esc(n.color)}"><button class="x" data-del="notes:${esc(n.id)}">×</button><b>${esc(n.title)}</b>${esc(n.text)}</div>`).join('')||empty('Pin a note.');
+}
+
+const KIND={Question:'circle-help',Idea:'lightbulb',Source:'book-open',Experiment:'flask-conical',Data:'chart-column',Reflection:'flower'};
+const STAGES=['Idea','Reading','Planning','Doing','Writing'];
+function renderResearch(){
+ if(!data.channels.find(c=>c.id===ui.ch))ui.ch=data.channels[0]?.id;
+ const ch=data.channels.find(c=>c.id===ui.ch),posts=id=>data.posts.filter(p=>p.channel===id);
+ $('#cResearch').textContent=data.posts.length;
+ $('#resStats').innerHTML=stat('#','c-sky','Channels',data.channels.length,'topics you follow')+stat('file-text','c-green','Notes',data.posts.length,'across channels')+stat('book-open','c-peach','To read',data.posts.filter(p=>p.status==='To read').length,'sources waiting')+stat('flask-conical','c-rose','Projects',data.researchProjects.length,'in the pipeline');
+ $('#chList').innerHTML=data.channels.map(c=>`<button class="chan c-${esc(c.color)} ${c.id===ui.ch?'active':''}" data-chan="${esc(c.id)}"><span class="chan-ico">${ic(c.icon)}</span><span><b># ${esc(c.name)}</b><small>${posts(c.id).length} notes</small></span></button>`).join('');
+ $('#chHead').innerHTML=ch?`<div class="ph"><span class="pico c-${esc(ch.color)}">${ic(ch.icon)}</span><div><h2># ${esc(ch.name)}</h2><p>${esc(ch.topic||'')}</p></div><button class="btn small" data-del="channels:${esc(ch.id)}">Delete channel</button></div>`:'';
+ $('#chFeed').innerHTML=ch?([...posts(ch.id)].sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="post"><div class="emoji-box c-${esc(ch.color)}">${ic(KIND[p.kind],'pin')}</div><div class="row-main"><div class="tags" style="margin:0 0 4px"><span class="badge c-${esc(ch.color)}">${esc(p.kind)}</span>${p.kind==='Source'?`<button class="badge ${p.status==='Read'?'c-green':'c-peach'}" style="border:0;cursor:pointer" data-toggle-src="${esc(p.id)}">${p.status==='Read'?'<svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Read':'To read'}</button>`:''}<span class="tiny muted">${fmt(p.date)}</span></div><div class="rt">${esc(p.title)}</div>${p.text?`<p>${esc(p.text)}</p>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="tiny" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg> Open link</a>`:''}</div><button class="x" data-del="posts:${esc(p.id)}">×</button></div>`).join('')||empty('No notes in this channel yet. Post your first question.')):empty('Create a channel to begin.');
+ $('#kanban').innerHTML=STAGES.map((s,si)=>`<div class="kcol"><h4>${s}<span class="muted">${data.researchProjects.filter(p=>p.stage===s).length}</span></h4>${data.researchProjects.filter(p=>p.stage===s).map(p=>{const c=data.channels.find(c=>c.id===p.channel);return `<div class="kcard"><b>${esc(p.title)}</b>${esc(p.note||'')}${c?`<div class="tags"><span class="badge c-${esc(c.color)}"># ${esc(c.name)}</span></div>`:''}<div class="kmove"><button class="x" data-move="${esc(p.id)}:-1" ${si===0?'disabled':''}><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button class="x" data-del="researchProjects:${esc(p.id)}">×</button><button class="x" data-move="${esc(p.id)}:1" ${si===4?'disabled':''}><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button></div></div>`}).join('')}</div>`).join('');
+ $('#srcGrid').innerHTML=cfg.sources.map(s=>`<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><div class="emoji-box c-sky">${ic(s.icon)}</div><div><b>${esc(s.title)}</b><span>${esc(s.desc)}</span></div></a>`).join('');
+ const rq=data.rq||{},f=(k,l,p)=>`<label>${l}<textarea class="input" rows="2" data-rq="${k}" placeholder="${p}">${esc(rq[k]||'')}</textarea></label>`;
+ $('#rqBox').innerHTML=f('question','1 · Research question','What do you want to find out?')+f('hypothesis','2 · Hypothesis','What do you expect, and why?')+f('method','3 · Method','How will you test it?')+f('variables','4 · Variables','Independent, dependent, controlled')+f('next','5 · Next step','The smallest useful action');
+}
+
+function renderCalendar(){
+ const ag=agenda(),wk=ds(addDays(7));
+ $('#cCal').textContent=data.events.filter(e=>e.date>=todayS).length;
+ $('#calStats').innerHTML=stat('calendar-days','c-green','Next 7 days',ag.filter(a=>a.date<wk).length,'all dates')+stat('stethoscope','c-rose','Appointments',data.events.filter(e=>e.type==='Appointment'&&e.date>=todayS).length,'check-ins')+stat('graduation-cap','c-lilac','Campus &amp; community',data.events.filter(e=>/Campus|Community/.test(e.type)&&e.date>=todayS).length,'places to show up')+stat('file-text','c-peach','Deadlines',data.assessments.filter(a=>a.date>=todayS&&a.date<wk).length,'this week');
+ $('#calWeek').innerHTML=weekStripHtml();
+ $('#calAgenda').innerHTML=ag.map(agendaRow).join('')||empty('Your calendar has space.');
+}
+
+function renderMind(){
+ $('#moodRow').innerHTML=MOODS.map(([i,l])=>`<button class="mood ${todayMood()===l?'sel':''}" data-mood="${l}">${ic(i)}<small>${l}</small></button>`).join('');
+ const tips={Good:'Lovely. Notice what helped today.',Okay:'Steady is fine. Keep your rest blocks.',Low:'Be gentle. Try a small care action or message someone safe.',Stressed:'Try box breathing, then pick just one task.',Tired:'A 2-minute quiet pause or an early night may help.'},m=todayMood();
+ $('#moodTip').innerHTML=m?`<strong>${m}</strong>${tips[m]}`:'Choose how you feel. No need to fix it right away.';
+ const last=Array.from({length:7},(_,i)=>ds(addDays(i-6)));
+ $('#moodLog').innerHTML=last.map(d=>{const e=data.moodLog.find(x=>x.date===d),mi=MOODS.find(x=>x[1]===e?.mood)?.[0]||'·';return `<div>${mi!=='·'?ic(mi):'·'}<small>${fmt(d,{weekday:'short'})}</small></div>`}).join('');
+ $('#affirmBox').textContent=(cfg.affirmations[ui.affirm%cfg.affirmations.length]||{}).text||'';
+ $('#patterns').innerHTML=cfg.breathing.map(b=>`<button class="pattern ${b.id===ui.breath?'active':''}" data-pattern="${esc(b.id)}"><b>${esc(b.name)}</b> · ${b.inhale}-${b.hold}-${b.exhale}${b.hold2?'-'+b.hold2:''}<small>${esc(b.desc)}</small></button>`).join('');
+ $('#groundList').innerHTML=cfg.grounding.map(g=>`<div class="sense c-green"><div class="n">${ic(g.icon)}</div><div><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input class="check" type="checkbox"> ${g.n} ${esc(g.sense)}</label><div class="rs">${esc(g.prompt)}</div><input class="input" style="margin-top:6px" placeholder="Name them quietly or type here…"></div></div>`).join('');
+ pmrShow();
+ $('#qLens').innerHTML=[2,5,10].map(n=>`<button class="mood ${ui.quietMin===n?'sel':''}" data-qmin="${n}">${n}<small>min</small></button>`).join('');
+ if(!quiet.t)$('#qTime').textContent=pad(ui.quietMin)+':00';
+ $('#gratPrompt').textContent=(cfg.prompts[ui.gprompt%cfg.prompts.length]||{}).text||'Today I am grateful for…';
+ $('#gratList').innerHTML=[...data.gratitude].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(g=>`<div class="row"><span class="emoji-box c-rose"><svg class="i" aria-hidden="true"><use href="#i-flower"/></svg></span><div class="row-main"><div class="rt">${esc(g.text)}</div><div class="rs">${fmt(g.date)}</div></div><button class="x" data-del="gratitude:${esc(g.id)}">×</button></div>`).join('')||empty('Your gratitude journal is waiting.');
+ $('#careList').innerHTML=cfg.care.map((a,i)=>`<div class="row"><span class="emoji-box c-green">${ic(a.icon,'leaf')}</span><div class="row-main"><div class="rt">${esc(a.title)}</div><div class="rs">${esc(a.detail)}</div></div></div>`).join('');
+ $('#brTarget').textContent=$('#brCycleSel').value;
+}
+
+function personCard(p){const c=contact(p),nb=nextBday(p.birthday);return `<div class="person"><div class="avatar-lg c-${esc(p.group==='Family'?'rose':'green')}">${ic(p.emoji)}</div><div class="row-main"><div style="display:flex;justify-content:space-between;gap:8px"><div><div class="rt" style="font-size:14px">${esc(p.name)}</div><div class="rs">${esc(p.relation)}${nb?' · <svg class="i" aria-hidden="true"><use href="#i-gift"/></svg> '+fmt(nb,{month:'short',day:'numeric'}):''}</div></div><button class="x" data-del="people:${esc(p.id)}">×</button></div><div class="tags"><span class="badge ${c.cls}">${c.label}</span><span class="badge c-gray">${c.since} days ago · every ${p.every}d</span></div>${p.note?`<div class="tnote"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg> ${esc(p.note)}</div>`:''}<div class="acts"><button class="btn small" data-reached="${esc(p.id)}"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Reached out today</button></div></div></div>`}
+function renderPeople(){
+ $('#cPeople').textContent=data.people.filter(p=>contact(p).due).length;
+ const fam=data.people.filter(p=>p.group==='Family'),fr=data.people.filter(p=>p.group!=='Family'),bd=data.people.map(p=>({p,d:nextBday(p.birthday)})).filter(x=>x.d&&diff(pd(x.d),today)<=60);
+ $('#peopleStats').innerHTML=stat('users','c-rose','Family',fam.length,'people at home')+stat('users','c-green','Friends &amp; mentors',fr.length,'your circle')+stat('phone','c-peach','To reach out',data.people.filter(p=>contact(p).due).length,'overdue check-ins')+stat('house','c-lilac','Family tasks',data.familyTasks.filter(f=>!f.done).length,'open');
+ $('#famList').innerHTML=fam.map(personCard).join('')||empty('Add a family member.');
+ $('#friendList').innerHTML=fr.map(personCard).join('')||empty('Add a friend or mentor.');
+ $('#dutyList').innerHTML=data.familyTasks.map(f=>`<div class="trow p-medium ${f.done?'done':''}"><input class="check" type="checkbox" data-fam="${esc(f.id)}" ${f.done?'checked':''}><div class="row-main"><div class="ttitle">${esc(f.title)}</div><div class="tmeta">${f.who?`<span class="badge c-rose"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> ${esc(f.who)}</span>`:''}${f.due?`<span class="badge c-gray">${fmt(f.due)}</span>`:''}</div>${f.note?`<div class="tnote">${esc(f.note)}</div>`:''}</div><button class="x" data-del="familyTasks:${esc(f.id)}">×</button></div>`).join('')||empty('No family plans yet.');
+ $('#bdayList').innerHTML=[...bd.sort((a,b)=>a.d.localeCompare(b.d)).map(x=>`<div class="row"><span class="emoji-box c-rose"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></span><div class="row-main"><div class="rt">${esc(x.p.name)}</div><div class="rs">${fmt(x.d)} · in ${diff(pd(x.d),today)} days</div></div></div>`),...data.occasions.filter(o=>o.date>=todayS).map(o=>`<div class="row"><span class="emoji-box c-gold"><svg class="i" aria-hidden="true"><use href="#i-tree-pine"/></svg></span><div class="row-main"><div class="rt">${esc(o.title)}</div><div class="rs">${fmt(o.date)}</div></div></div>`)].join('')||empty('No birthdays in the next 60 days.');
+ $$('[data-misc]').forEach(t=>t.value=data.misc[t.dataset.misc]||'');
+}
+
+function renderDreams(){
+ $('#dreamGrid').innerHTML=data.dreams.map((d,i)=>`<div class="dream c-${['lilac','rose','green','peach','sky','gold'][i%6]}"><div style="display:flex;justify-content:space-between"><span class="big">${ic(d.emoji)}</span><button class="x" data-del="dreams:${esc(d.id)}">×</button></div><h3>${esc(d.title)}</h3><div class="tags" style="margin:0"><span class="badge">${esc(d.category)}</span><span class="badge c-gray">by ${d.year}</span></div><div class="tiny" style="margin-top:4px"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg> ${esc(d.why||'')}</div>${bar(d.progress,'rose')}<input type="range" min="0" max="100" value="${d.progress}" data-slide="dreams:${esc(d.id)}"><div class="tiny muted">${d.progress}% there</div>${d.nextStep?`<button class="btn small" data-dream-task="${esc(d.id)}"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg> Make "${esc(d.nextStep.slice(0,28))}${d.nextStep.length>28?'…':''}" a task</button>`:''}</div>`).join('')||empty('Add your first dream.');
+ const H=['This semester','1 year','3 years','5 years','10 years'];
+ $('#timeline').innerHTML=H.map(h=>`<div class="tcol"><h4>${h}</h4>${data.ambitions.filter(a=>a.horizon===h).map(a=>{const st=data.ambitionSteps.filter(s=>s.ambition===a.id),dn=st.filter(s=>s.done).length;return `<div class="amb"><div style="display:flex;justify-content:space-between"><b>${ic(a.icon,'flag')} ${esc(a.title)}</b><button class="x" data-del="ambitions:${esc(a.id)}">×</button></div>${st.length?bar(dn/st.length*100):''}${st.map(s=>`<label><input type="checkbox" data-step="${esc(s.id)}" ${s.done?'checked':''}> ${esc(s.text)}</label>`).join('')}</div>`}).join('')||'<div class="tiny muted">Nothing yet</div>'}</div>`).join('');
+ $('#valueChips').innerHTML=cfg.values.map(v=>`<span class="chip c-${esc(v.color)}">${esc(v.title)}</span>`).join('');
+ $$('[data-misc]').forEach(t=>t.value=data.misc[t.dataset.misc]||'');
+}
+
+
+function renderGrowth(){
+ $('#projList').innerHTML=data.communityProjects.map(p=>`<div class="person"><div class="emoji-box c-sky"><svg class="i" aria-hidden="true"><use href="#i-handshake"/></svg></div><div class="row-main"><div class="rt">${esc(p.title)}</div><div class="rs">${esc(p.role||'Contributor')} · ${esc(p.note||'')}</div>${bar(p.progress)}</div><button class="x" data-del="communityProjects:${esc(p.id)}">×</button></div>`).join('')||empty('No projects yet.');
+ const hrs=data.volunteering.filter(v=>v.date>=todayS).reduce((s,v)=>s+(+v.hours||0),0);$('#volHours').textContent=hrs;
+ $('#volList').innerHTML=data.volunteering.map(v=>`<div class="row"><div class="datebox"><b>${pd(v.date)?.getDate()||'—'}</b><small>${fmt(v.date,{month:'short'})}</small></div><div class="row-main"><div class="rt">${esc(v.title)}</div><div class="rs">${esc(v.role)} · ${v.hours} hours</div></div><button class="x" data-del="volunteering:${esc(v.id)}">×</button></div>`).join('')||empty('No volunteering planned.');
+ $('#skillList').innerHTML=data.skills.map((s,i)=>`<div class="row"><span class="emoji-box c-lilac"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span><div class="row-main"><div class="rt">${esc(s.title)} <span class="tiny muted">${s.progress}%</span></div><div class="rs">${esc(s.next)}</div>${bar(s.progress)}</div><button class="x" data-del="skills:${s.id}">×</button></div>`).join('');
+ $('#oppList').innerHTML=data.opportunities.map(o=>`<div class="ucard c-peach"><span class="badge">${esc(o.kind)}</span><h3>${esc(o.title)}</h3><div class="rs">${esc(o.skills)}</div><div class="tiny">${esc(o.note)}</div><div class="note-box c-gold"><strong>Example only</strong>KES ${new Intl.NumberFormat('en-KE').format(o.estimate)} ${esc(o.unit)}</div><button class="btn small" data-save-opp="${esc(o.id)}">${data.saved.includes(o.id)?'<svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Saved idea':'Save this idea'}</button></div>`).join('');
+ $('#picnicList').innerHTML=data.picnics.map((p,i)=>`<div class="row"><span class="emoji-box c-green"><svg class="i" aria-hidden="true"><use href="#i-shopping-basket"/></svg></span><div class="row-main"><div class="rt">${esc(p.title)}</div><div class="rs">${fmt(p.date,{weekday:'long',month:'short',day:'numeric'})} · ${esc(p.note)}</div></div><button class="x" data-del="picnics:${p.id}">×</button></div>`).join('')||empty('No picnic planned yet.');
+ $('#hobbyList').innerHTML=cfg.hobbies.map(h=>`<div class="row"><span class="emoji-box c-rose">${ic(h.icon,'flower')}</span><div class="row-main"><div class="rt">${esc(h.title)}</div><div class="rs">${esc(h.detail)}</div></div></div>`).join('');
+}
+function render0(){fillUnitSelects();renderHome();renderStudy();renderTodo();renderResearch();renderCalendar();renderMind();renderPeople();renderDreams();renderGrowth();$('#fUnit').value=ui.fUnit;$('#aUnit').value=ui.aUnit}
+
+/* ---------- breathing ---------- */
+const br={timer:null,running:false};
+function stopBreath(silent){clearInterval(br.timer);br.running=false;const b=$('#bloom');if(b){b.style.transitionDuration='1s';b.style.transform='scale(.55)'}if($('#brLabel')){$('#brLabel').textContent=silent?'Ready when you are':'Well done';$('#brCount').textContent='·';$('#brStart').innerHTML='<svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Start'}}
+function startBreath(){
+ stopBreath(true);const p=cfg.breathing.find(b=>b.id===ui.breath);if(!p)return;
+ const seq=[['Breathe in',p.inhale,'in'],['Hold',p.hold,'h'],['Breathe out',p.exhale,'out'],['Rest',p.hold2,'h']].filter(s=>s[1]>0),target=+$('#brCycleSel').value;
+ let idx=0,cycles=0;br.running=true;$('#brCycles').textContent=0;$('#brTarget').textContent=target;$('#brStart').innerHTML='<svg class="i" aria-hidden="true"><use href="#i-pause"/></svg> Running';
+ const phase=()=>{const[l,s,k]=seq[idx],b=$('#bloom');let left=s;$('#brLabel').textContent=l;$('#brCount').textContent=left;if(k!=='h'){b.style.transitionDuration=s+'s';b.style.transform=k==='in'?'scale(1)':'scale(.55)'}
+  br.timer=setInterval(()=>{left--;if(left>0){$('#brCount').textContent=left;return}clearInterval(br.timer);idx++;if(idx>=seq.length){idx=0;cycles++;$('#brCycles').textContent=cycles;if(cycles>=target){stopBreath(false);toast('Lovely. You finished your breathing session.');return}}phase()},1000)};
+ phase();
+}
+
+/* ---------- muscle release ---------- */
+const pmr={t:null,run:false};
+function pmrShow(){const s=cfg.pmr[ui.pmr]||{};$('#pmrStep').textContent=`STEP ${ui.pmr+1} OF ${cfg.pmr.length}`;$('#pmrIcon').innerHTML=ic(s.icon,'leaf');$('#pmrArea').textContent=s.area||'';if(!pmr.run){$('#pmrState').textContent='Press play';$('#pmrTip').textContent=`Tense: ${s.tense||''}. Release: ${s.release||''}.`}}
+function pmrStop(){clearTimeout(pmr.t);pmr.run=false;if($('#pmrPlay'))$('#pmrPlay').innerHTML='<svg class="i" aria-hidden="true"><use href="#i-play"/></svg> Guide me'}
+function pmrPlay(){pmrStop();pmr.run=true;$('#pmrPlay').innerHTML='<svg class="i" aria-hidden="true"><use href="#i-pause"/></svg> Pause';const go=()=>{const s=cfg.pmr[ui.pmr];$('#pmrStep').textContent=`STEP ${ui.pmr+1} OF ${cfg.pmr.length}`;$('#pmrIcon').innerHTML=ic(s.icon,'leaf');$('#pmrArea').textContent=s.area;$('#pmrState').textContent='Tense… (5 sec)';$('#pmrTip').textContent=s.tense;pmr.t=setTimeout(()=>{$('#pmrState').textContent='Release… (10 sec)';$('#pmrTip').textContent=s.release;pmr.t=setTimeout(()=>{if(ui.pmr<cfg.pmr.length-1){ui.pmr++;go()}else{pmrStop();$('#pmrState').textContent='All done';$('#pmrTip').textContent='Notice how your body feels now.'}},10000)},5000)};go()}
+
+/* ---------- quiet minutes ---------- */
+const quiet={t:null};
+const qPrompts=['Let your shoulders drop.','Notice your breath without changing it.','If thoughts come, let them float by like clouds.','Feel your feet on the floor.','Soften your jaw and forehead.','You are safe to rest here.'];
+function quietStop(){clearInterval(quiet.t);quiet.t=null;$('#qTime').textContent=pad(ui.quietMin)+':00';$('#qPrompt').textContent='Pick a length, then sit, rest, and let your thoughts pass like clouds.'}
+function quietStart(){quietStop();let left=ui.quietMin*60,n=0;const show=()=>{$('#qTime').textContent=pad(Math.floor(left/60))+':'+pad(left%60)};show();$('#qPrompt').textContent=qPrompts[0];quiet.t=setInterval(()=>{left--;if(left%30===0){n++;$('#qPrompt').textContent=qPrompts[n%qPrompts.length]}show();if(left<=0){clearInterval(quiet.t);quiet.t=null;$('#qPrompt').textContent='Gently return. Well done.';toast('Quiet minutes complete.')}},1000)}
+
+/* ---------- navigation & events ---------- */
+function goto(p){$$('.nav button').forEach(n=>n.classList.toggle('active',n.dataset.page===p));$$('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));if(p!=='mind'){stopBreath(true);pmrStop()}window.scrollTo({top:0,behavior:'smooth'})}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-page],[data-go]');if(g){goto(g.dataset.page||g.dataset.go);return}
+ const tab=e.target.closest('.tab');if(tab){const grp=tab.parentElement.dataset.tabs;$$('.tab',tab.parentElement).forEach(t=>t.classList.toggle('active',t===tab));$$(`[data-pane^="${grp}:"]`).forEach(p=>p.classList.toggle('active',p.dataset.pane===`${grp}:${tab.dataset.tab}`));if(grp!=='mind'){}else{stopBreath(true);pmrStop()}return}
+ const op=e.target.closest('[data-open]');if(op){$('#'+op.dataset.open).showModal();return}
+ if(e.target.matches('[data-close]')){e.target.closest('dialog').close();return}
+ const m=e.target.closest('[data-mood]');if(m){data.moodLog=data.moodLog.filter(x=>x.date!==todayS);data.moodLog.push({date:todayS,mood:m.dataset.mood});persist();renderHome();renderMind();toast('Check-in saved. Thanks for noticing.');return}
+ const ut=e.target.closest('[data-unit-tasks]');if(ut){ui.fUnit=ut.dataset.unitTasks;ui.fStatus='open';$('#fStatus').value='open';goto('todo');renderTodo();$('#fUnit').value=ui.fUnit;return}
+ const ch=e.target.closest('[data-chan]');if(ch){ui.ch=ch.dataset.chan;renderResearch();return}
+ const ts=e.target.closest('[data-toggle-src]');if(ts){const p=data.posts.find(x=>x.id===ts.dataset.toggleSrc);if(p){p.status=p.status==='Read'?'To read':'Read';persist();renderResearch();renderHome()}return}
+ const mv=e.target.closest('[data-move]');if(mv){const[i,d]=mv.dataset.move.split(':'),p=data.researchProjects.find(x=>x.id===i);if(p){const n=STAGES.indexOf(p.stage)+ +d;if(n>=0&&n<STAGES.length){p.stage=STAGES[n];persist();renderResearch()}}return}
+ const del=e.target.closest('[data-del]');if(del){const[k,v]=del.dataset.del.split(':');if(Array.isArray(data[k])){if(/^\d+$/.test(v)&&!data[k][0]?.id)data[k].splice(+v,1);else data[k]=data[k].filter(x=>x.id!==v);if(k==='channels'){data.posts=data.posts.filter(p=>p.channel!==v)}if(k==='ambitions'){data.ambitionSteps=data.ambitionSteps.filter(s=>s.ambition!==v)}persist();render();undoToast()}return}
+ const pt=e.target.closest('[data-pattern]');if(pt){ui.breath=pt.dataset.pattern;stopBreath(true);renderMind();return}
+ const rc=e.target.closest('[data-reached]');if(rc){const p=data.people.find(x=>x.id===rc.dataset.reached);if(p){p.lastContact=todayS;persist();render();toast(`Lovely. Marked ${p.name} as contacted today.`)}return}
+ const dt=e.target.closest('[data-dream-task]');if(dt){const d=data.dreams.find(x=>x.id===dt.dataset.dreamTask);if(d){data.tasks.unshift({id:id('t'),unit:'General',category:'Personal',priority:'medium',done:false,due:ds(addDays(7)),title:d.nextStep,notes:'From my dream: '+d.title});persist();render();toast('Added to your to-do list.')}return}
+ const so=e.target.closest('[data-save-opp]');if(so){const i=so.dataset.saveOpp;data.saved=data.saved.includes(i)?data.saved.filter(x=>x!==i):[...data.saved,i];persist();renderGrowth();return}
+ const qm=e.target.closest('[data-qmin]');if(qm){ui.quietMin=+qm.dataset.qmin;quietStop();renderMind();return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('[data-task]')){const k=data.tasks.find(x=>x.id===t.dataset.task);if(k){k.done=t.checked;persist();render();toast(k.done?'Done. Nice work.':'Task reopened.')}}
+ else if(t.matches('[data-tasknote]')){const k=data.tasks.find(x=>x.id===t.dataset.tasknote);if(k){k.notes=t.value;persist();renderTodo();toast('Notes saved.')}}
+ else if(t.matches('[data-fam]')){const k=data.familyTasks.find(x=>x.id===t.dataset.fam);if(k){k.done=t.checked;persist();render()}}
+ else if(t.matches('[data-step]')){const k=data.ambitionSteps.find(x=>x.id===t.dataset.step);if(k){k.done=t.checked;persist();renderDreams()}}
+ else if(t.matches('[data-rq]')){data.rq[t.dataset.rq]=t.value;persist();toast('Saved.')}
+ else if(t.matches('[data-misc]')){data.misc[t.dataset.misc]=t.value;persist();toast('Saved on this device.')}
+ else if(t.id==='fStatus'){ui.fStatus=t.value;renderTodo()}
+ else if(t.id==='fPrio'){ui.fPrio=t.value;renderTodo()}
+ else if(t.id==='fUnit'){ui.fUnit=t.value;renderTodo()}
+ else if(t.id==='fView'){ui.fView=t.value;renderTodo()}
+ else if(t.id==='aUnit'){ui.aUnit=t.value;renderStudy()}
+ else if(t.id==='brCycleSel'){$('#brTarget').textContent=t.value}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('[data-slide]')){const[k,v]=t.dataset.slide.split(':'),o=data[k].find(x=>x.id===v);if(o){o.progress=+t.value;persist();clearTimeout(input.t);input.t=setTimeout(()=>{renderDreams();renderStudy()},300)}}else if(t.id==='capacity'){data.capacity=+t.value;persist();renderTodo()}});
+const input={};
+$('#btnAffirm').onclick=()=>{ui.affirm=Math.floor(Math.random()*cfg.affirmations.length);renderMind();renderHome()};
+$('#brStart').onclick=()=>{if(!br.running)startBreath()};$('#brStop').onclick=()=>stopBreath(true);
+$('#groundReset').onclick=()=>{$$('#groundList input').forEach(i=>{i.checked=false;if(i.type!=='checkbox')i.value=''})};
+$('#pmrPrev').onclick=()=>{pmrStop();ui.pmr=Math.max(0,ui.pmr-1);pmrShow()};$('#pmrNext').onclick=()=>{pmrStop();ui.pmr=Math.min(cfg.pmr.length-1,ui.pmr+1);pmrShow()};$('#pmrPlay').onclick=()=>pmr.run?(pmrStop(),pmrShow()):pmrPlay();
+$('#qStart').onclick=quietStart;$('#qStop').onclick=quietStop;
+
+/* ---------- forms ---------- */
+const forms={
+ task:f=>{data.tasks.unshift({id:id('t'),unit:f.unit,category:f.category,priority:f.priority,done:false,due:f.due||'',title:f.title,notes:f.notes||''});return 'Task added. Make the first step small.'},
+ note:f=>{data.notes.unshift({id:id('n'),title:f.title,text:f.text,color:f.color});return 'Note pinned.'},
+ assessment:f=>{data.assessments.push({id:id('a'),type:f.type,unit:f.unit,title:f.title,date:f.date,status:'Upcoming',priority:'medium'});return 'Assessment added.'},
+ learning:f=>{data.learningGoals.unshift({id:id('g'),title:f.title,area:f.area,practice:f.practice,progress:0});return 'Learning goal added.'},
+ channel:f=>{const c={id:id('c'),icon:f.icon||'flask-conical',name:f.name.toLowerCase().replace(/\s+/g,'-'),topic:f.topic||'',color:f.color};data.channels.push(c);ui.ch=c.id;return 'Channel created.'},
+ post:f=>{if(!ui.ch)return 'Create a channel first.';data.posts.unshift({id:id('r'),channel:ui.ch,kind:f.kind,title:f.title,text:f.text||'',link:f.link||'',date:todayS,status:f.kind==='Source'?'To read':''});return 'Posted to channel.'},
+ rproj:f=>{data.researchProjects.push({id:id('rp'),title:f.title,stage:f.stage,note:f.note||'',channel:ui.ch||''});return 'Project added to the pipeline.'},
+ event:f=>{data.events.push({id:id('e'),title:f.title,type:f.type,date:f.date,time:f.time||'',place:f.place||'',note:f.note||''});return 'Added to your calendar.'},
+ person:f=>{data.people.push({id:id('p'),group:f.group,name:f.name,relation:f.relation,emoji:f.emoji||'smile',birthday:f.birthday||'',lastContact:todayS,every:+f.every||14,note:f.note||''});return 'Person added.'},
+ famtask:f=>{data.familyTasks.unshift({id:id('f'),title:f.title,who:f.who||'',due:f.due||'',done:false,note:f.note||''});return 'Family plan saved.'},
+ dream:f=>{data.dreams.unshift({id:id('d'),emoji:f.emoji||'sparkles',title:f.title,category:f.category,year:+f.year,why:f.why||'',nextStep:f.nextStep||'',progress:0});return 'Dream added. Start with one small step.'},
+ ambition:f=>{const a={id:id('am'),title:f.title,horizon:f.horizon,icon:'flag'};data.ambitions.push(a);(f.steps||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>data.ambitionSteps.push({id:id('s'),ambition:a.id,text:s,done:false}));return 'Ambition added.'},
+ contrib:f=>{if(f.type==='Project')data.communityProjects.unshift({id:id('cp'),title:f.title,stage:'Active',role:f.role,note:f.role,progress:0});else data.volunteering.unshift({id:id('v'),title:f.title,role:f.role,date:f.date||todayS,hours:+f.hours||0});return 'Contribution added.'},
+ skill:f=>{data.skills.push({id:id('sk'),title:f.title,next:f.next,progress:0});return 'Skill added.'},
+ picnic:f=>{data.picnics.unshift({id:id('pc'),title:f.title,date:f.date,note:f.note||'Add details to remember.'});return 'Picnic saved.'},
+ gratitude:f=>{data.gratitude.unshift({id:id('gr'),date:todayS,text:f.text});ui.gprompt++;return 'Saved. Thank you for noticing the good.'}
+};
+document.addEventListener('submit',e=>{const form=e.target.closest('form[data-form]');if(!form)return;e.preventDefault();const h=forms[form.dataset.form];if(!h)return;const msg=h(Object.fromEntries(new FormData(form)));form.reset();form.closest('dialog')?.close();persist();render();toast(msg)});
+
+/* ===== CRUD layer: add / edit / delete for every list ===== */
+const COLORS=[['green','Plum'],['rose','Rose'],['lilac','Lilac'],['peach','Peach'],['sky','Sky blue'],['gold','Honey']];
+const EMO=["flower", "heart", "sparkles", "star", "book-open", "flask-conical", "microscope", "leaf", "graduation-cap", "file-text", "flag", "target", "users", "user-round", "house", "calendar-days", "mail", "coffee", "droplet", "salad", "apple", "cake", "shield-check", "globe", "factory", "music", "sun", "moon", "briefcase", "lightbulb"];
+const SC={},FRONT=['tasks','notes','posts','transactions','gratitude','dreams','familyTasks','picnics','volunteering','communityProjects','learningGoals'];
+const def=(k,title,pl,get,f,d)=>SC[k]={title,pl,get,d:d||{},pre:k.slice(0,2),f:f.split(';').map(x=>{const[n,l,t]=x.split('|');return{n,l,t:t.replace('*',''),req:t.includes('*')}})};
+const LB=r=>r.title||r.name||r.text||r.sense||r.area||r.mood||r.date||'(untitled)';
+const SB=r=>[r.code,r.unit,r.type,r.category,r.date,r.due,r.stage,r.relation,r.sem].filter(Boolean).join(' · ');
+const UF='code|Unit code|t*;title|Unit name|t*;detail|Short description|t;icon|Icon|e;color|Colour|color;lecturer|Lecturer|t;credits|Credits|n;progress|Progress %|r',UD={color:'green',icon:'book-open',credits:3,progress:0};
+def('units','Unit','Units (this semester)',()=>data.units,UF,UD);
+def('pastUnits','Past unit','Past-semester units',()=>data.pastUnits,UF+';sem|Semester|t',UD);
+def('assessments','Assessment','Assessments',()=>data.assessments,'title|Title|t*;unit|Unit|unit;type|Type|list:assessTypes;date|Due date|d*;status|Status|s:Not started,In progress,Upcoming,Done;priority|Priority|s:high,medium,low',{status:'Upcoming',priority:'medium'});
+def('tasks','Task','To-do tasks',()=>data.tasks,'title|Task|t*;unit|Unit|unit;priority|Priority|s:high,medium,low;category|Category|list:taskCats;due|Due|d;done|Done|b;notes|Notes|a',{priority:'medium',done:false});
+def('notes','Note','Sticky notes',()=>data.notes,'title|Title|t*;text|Note|a*;color|Colour|color',{color:'rose'});
+def('labProjects','Lab project','Lab projects',()=>data.labProjects,'title|Title|t*;stage|Stage|t;note|Note|a;progress|Progress %|r',{progress:0});
+def('learningGoals','Learning goal','Learning goals',()=>data.learningGoals,'title|Goal|t*;area|Unit or area|t;practice|One small practice|t;progress|Progress %|r',{progress:0});
+def('channels','Channel','Research channels',()=>data.channels,'name|Name|t*;icon|Icon|e;topic|Topic|t;color|Colour|color',{icon:'flask-conical',color:'lilac'});
+def('posts','Research note','Research notes',()=>data.posts,'title|Title|t*;channel|Channel|chan;kind|Kind|list:postKinds;date|Date|d;text|Details|a;link|Link|t;status|Status|s:,To read,Read',{});
+def('researchProjects','Research project','Research projects',()=>data.researchProjects,'title|Title|t*;stage|Stage|s:Idea,Reading,Planning,Doing,Writing;note|Note|t;channel|Channel|chan',{stage:'Idea'});
+def('sources','Source','Trusted sources',()=>cfg.sources,'title|Name|t*;url|Link|t;desc|Description|t;icon|Icon|e',{icon:'book-open'});
+def('moodLog','Mood entry','Mood history',()=>data.moodLog,'date|Date|d*;mood|Mood|mood',{});
+def('gratitude','Gratitude entry','Gratitude journal',()=>data.gratitude,'date|Date|d*;text|Gratitude|a*',{});
+def('people','Person','People',()=>data.people,'name|Name|t*;group|Group|s:Family,Friends & mentors;relation|Relationship|t*;emoji|Avatar|e;birthday|Birthday (MM-DD)|t;lastContact|Last contact|d;every|Check in every (days)|n;note|Note|a',{emoji:'smile',every:14,group:'Family'});
+def('familyTasks','Family task','Family responsibilities',()=>data.familyTasks,'title|What|t*;who|With / for whom|t;due|Date|d;done|Done|b;note|Note|t',{done:false});
+def('occasions','Occasion','Occasions',()=>data.occasions,'title|Occasion|t*;date|Date|d*',{});
+def('dreams','Dream','Dreams',()=>data.dreams,'title|Dream|t*;emoji|Emoji|e;category|Category|list:dreamCats;year|Target year|n;why|Why it matters|t;nextStep|First small step|t;progress|Progress %|r',{emoji:'sparkles',year:2030,progress:0});
+def('ambitions','Ambition','Ambitions',()=>data.ambitions,'title|Ambition|t*;icon|Icon|e;horizon|Horizon|s:This semester,1 year,3 years,5 years,10 years;steps|Steps (one per line)|a',{icon:'flag',horizon:'1 year'});
+def('values','Value','My values',()=>cfg.values,'title|Value|t*;color|Colour|color',{color:'lilac'});
+def('events','Event','Calendar events',()=>data.events,'title|Title|t*;type|Type|list:eventTypes;date|Date|d*;time|Time|tm;place|Place or link|t;note|Note|a',{});
+def('volunteering','Volunteering','Volunteering',()=>data.volunteering,'title|Title|t*;role|Role / next step|t;date|Date|d;hours|Hours|n',{hours:2});
+def('communityProjects','Community project','Community projects',()=>data.communityProjects,'title|Title|t*;role|Your role|t;stage|Stage|t;note|Note|t;progress|Progress %|r',{stage:'Active',progress:0});
+def('skills','Skill','Skills',()=>data.skills,'title|Skill|t*;next|Next small practice|t;progress|Progress %|r',{progress:0});
+def('opportunities','Opportunity','Opportunities',()=>data.opportunities,'title|Title|t*;kind|Kind|t;skills|Skills used|t;estimate|Example amount (KES)|n;unit|Per|t;note|Note|a',{estimate:0,unit:'per project'});
+def('picnics','Picnic plan','Picnic plans',()=>data.picnics,'title|Plan|t*;date|Date|d*;note|Bring / remember|a',{});
+def('hobbies','Hobby','Hobbies & small joys',()=>cfg.hobbies,'title|Hobby|t*;icon|Icon|e;detail|Detail|t',{icon:'flower'});
+def('care','Care action','Small-care actions',()=>cfg.care,'title|Action|t*;icon|Icon|e;detail|Detail|t',{icon:'coffee'});
+def('breathing','Breathing pattern','Breathing patterns',()=>cfg.breathing,'name|Name|t*;desc|Description|t;inhale|Inhale (sec)|n;hold|Hold (sec)|n;exhale|Exhale (sec)|n;hold2|Rest (sec)|n',{inhale:4,hold:0,exhale:6,hold2:0});
+def('grounding','Grounding step','Grounding steps',()=>cfg.grounding,'n|How many|n;icon|Icon|e;sense|Sense (e.g. things you can SEE)|t*;prompt|Prompt|t',{n:3,icon:'eye'});
+def('pmr','Muscle-release step','Muscle-release steps',()=>cfg.pmr,'area|Body area|t*;icon|Icon|e;tense|Tense|t;release|Release|t',{icon:'leaf'});
+def('affirmations','Affirmation','Affirmations',()=>cfg.affirmations,'text|Affirmation|a*',{});
+def('prompts','Gratitude prompt','Gratitude prompts',()=>cfg.prompts,'text|Prompt|t*',{});
+[['taskCats','Task category'],['assessTypes','Assessment type'],['eventTypes','Event type'],['dreamCats','Dream category'],['postKinds','Research note kind']].forEach(([k,t])=>def(k,t,'Dropdown · '+t+'s',()=>data[k],'name|Name|t*',{}));
+def('profile','Profile','My profile',()=>[{id:'me',name:profile.name,program:profile.program,term:profile.term}],'name|Your name|t*;program|Programme|t;term|Current semester|t',{});
+const ensureIds=()=>{[data,cfg].forEach(o=>Object.values(o).forEach(a=>{if(Array.isArray(a))a.forEach((r,i)=>{if(r&&typeof r==='object'&&!r.id)r.id=r.code||id('x')+i})}))};
+const opts=(t,cur)=>{let o;
+ if(t.startsWith('s:'))o=t.slice(2).split(',').map(v=>[v,v||'— none —']);
+ else if(t==='unit')o=[...data.units.map(u=>[u.code,`${u.code} · ${u.title}`]),['General','<svg class="i" aria-hidden="true"><use href="#i-pin"/></svg> General (no unit)']];
+ else if(t==='chan')o=[['','— none —'],...data.channels.map(c=>[c.id,'# '+c.name])];
+ else if(t==='color')o=COLORS;else if(t==='mood')o=MOODS.map(m=>[m[1],m[1]]);
+ else o=data[t.slice(5)].map(r=>[r.name,r.name]);
+ if(cur!=null&&cur!==''&&!o.some(x=>x[0]===cur))o.push([cur,data.pastUnits.some(u=>u.code===cur)?`${cur} (past semester)`:cur]);
+ return o};
+const fld=(f,v)=>{v=v??'';const a=`name="${f.n}"${f.req?' required':''}`;let i;
+ if(f.t==='a')i=`<textarea class="input" ${a} rows="3">${esc(v)}</textarea>`;
+ else if(f.t==='n')i=`<input class="input" type="number" step="any" ${a} value="${esc(v)}">`;
+ else if(f.t==='d')i=`<input class="input" type="date" ${a} value="${esc(v)}">`;
+ else if(f.t==='tm')i=`<input class="input" type="time" ${a} value="${esc(v)}">`;
+ else if(f.t==='r')i=`<input type="range" min="0" max="100" name="${f.n}" value="${v||0}" style="accent-color:var(--green2)">`;
+ else if(f.t==='b')i=`<input type="checkbox" class="check" name="${f.n}" ${v?'checked':''}>`;
+ else if(f.t==='e')i=`<input type="hidden" ${a} value="${esc(v)}"><div class="emopick">${EMO.map(e=>`<button type="button" data-emo="${e}" title="${e}" aria-label="${e}" class="${e===v?'sel':''}">${ic(e)}</button>`).join('')}</div>`;
+ else if(f.t==='t')i=`<input class="input" ${a} value="${esc(v)}">`;
+ else{const lk=f.t.startsWith('list:')?f.t.slice(5):'';i=`<select class="input" ${a}${lk?` data-lk="${lk}"`:''}>${opts(f.t,v).map(o=>`<option value="${esc(o[0])}"${o[0]===v?' selected':''}>${esc(o[1])}</option>`).join('')}${lk?'<option value="__new">+ Add new value…</option>':''}</select>`}
+ return `<label>${f.l}${i}</label>`};
+const dlg=document.createElement('dialog');dlg.id='crud';document.body.appendChild(dlg);
+let cur=null,snap='',mg='units';
+function edit(k,key){const S=SC[k];if(!S)return;const rec=key?S.get().find(r=>String(r.id)===String(key)):null;cur={k,rec};
+ const v=rec?{...rec}:{...S.d};if(k==='ambitions'&&rec)v.steps=data.ambitionSteps.filter(s=>s.ambition===rec.id).map(s=>s.text).join('\n');
+ dlg.innerHTML=`<div class="dialog-head"><h2>${rec?'Edit':'Add'} · ${S.title}</h2><button class="btn small" type="button" data-close>Close</button></div><form class="form-grid" id="crudForm">${S.f.map(f=>fld(f,v[f.n])).join('')}<div class="form-actions"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save <svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></button></div></form>`;dlg.showModal()}
+document.addEventListener('submit',e=>{if(e.target.id!=='crudForm')return;e.preventDefault();const S=SC[cur.k],fd=new FormData(e.target),v={};
+ S.f.forEach(f=>{let x=f.t==='b'?e.target.elements[f.n].checked:fd.get(f.n);if(f.t==='n'||f.t==='r')x=(x===''||x==null)?0:+x;v[f.n]=x});
+ const steps=v.steps;delete v.steps;let r=cur.rec;
+ if(cur.k==='profile'){profile.name=v.name;profile.program=v.program;profile.term=v.term}
+ else if(r){if(cur.k==='units'&&r.code!==v.code){[...data.tasks,...data.assessments].forEach(x=>{if(x.unit===r.code)x.unit=v.code});r.id=v.code}Object.assign(r,v)}
+ else{r={id:cur.k==='units'?v.code:id(S.pre),...S.d,...v};FRONT.includes(cur.k)?S.get().unshift(r):S.get().push(r)}
+ if(cur.k==='ambitions'){const old=data.ambitionSteps.filter(s=>s.ambition===r.id),L=(steps||'').split('\n').map(s=>s.trim()).filter(Boolean);data.ambitionSteps=data.ambitionSteps.filter(s=>s.ambition!==r.id).concat(L.map(t=>{const o=old.find(z=>z.text===t);return{id:o?.id||id('s'),ambition:r.id,text:t,done:!!o?.done}}))}
+ dlg.close();persist();render();toast('Saved')});
+const take=()=>{snap=JSON.stringify({d:data,c:cfg,p:profile})};
+function undoToast(m='Removed'){const t=$('#toast');t.innerHTML=m+' <button class="undo" id="undoBtn">Undo</button>';t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),6000)}
+function restore(){const s=JSON.parse(snap);[[data,s.d],[cfg,s.c],[profile,s.p]].forEach(([o,n])=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,n)});persist();render();toast('Brought it back')}
+function rm(k,key){const S=SC[k],arr=S.get(),i=arr.findIndex(r=>String(r.id)===String(key));if(i<0)return;take();const r=arr[i];arr.splice(i,1);
+ if(k==='ambitions')data.ambitionSteps=data.ambitionSteps.filter(s=>s.ambition!==r.id);if(k==='channels')data.posts=data.posts.filter(p=>p.channel!==r.id);persist();render();undoToast()}
+function newSem(){const n=(prompt('Name of your new semester (e.g. Semester 1 · 2027):')||'').trim();if(!n)return;take();
+ data.units.forEach(u=>data.pastUnits.push({...u,sem:profile.term||'Previous semester'}));data.units.length=0;profile.term=n;persist();render();undoToast('New semester started — old units saved under Past units.')}
+const SELMAP=[['[data-form=task] [name=category]','taskCats'],['#assessmentDialog [name=type]','assessTypes'],['#eventDialog [name=type]','eventTypes'],['#dreamDialog [name=category]','dreamCats'],['[data-form=post] [name=kind]','postKinds']];
+function syncSel(){SELMAP.forEach(([q,l])=>{const s=$(q);if(!s)return;const c=s.value;s.dataset.lk=l;s.innerHTML=data[l].map(r=>`<option>${esc(r.name)}</option>`).join('')+'<option value="__new">+ Add new value…</option>';if(c&&[...s.options].some(o=>o.value===c))s.value=c})}
+document.addEventListener('change',e=>{const s=e.target;if(!s.matches('select')||s.value!=='__new')return;const lk=s.dataset.lk,n=(prompt('Type the new value to add to this list:')||'').trim();
+ if(!n||!data[lk]){s.selectedIndex=0;return}if(!data[lk].some(r=>r.name===n))data[lk].push({id:id('o'),name:n});persist();syncSel();
+ if(![...s.options].some(o=>o.value===n))s.insertBefore(new Option(n,n),s.querySelector('[value=__new]'));s.value=n;toast('Added “'+n+'”')},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-del]'))take()},true);
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-edit]')){const[k,...r]=b.dataset.edit.split(':');edit(k,r.join(':'))}
+ else if(b=t.closest('[data-rm]')){const[k,...r]=b.dataset.rm.split(':');rm(k,r.join(':'))}
+ else if(b=t.closest('[data-add]'))edit(b.dataset.add,'');
+ else if(b=t.closest('[data-manage]')){mg=b.dataset.manage;goto('manage');renderManage()}
+ else if(b=t.closest('[data-restore]')){const i=data.pastUnits.findIndex(u=>u.id===b.dataset.restore);if(i>-1){const[u]=data.pastUnits.splice(i,1);delete u.sem;data.units.push(u);persist();render();toast('Unit is back in this semester')}}
+ else if(b=t.closest('[data-emo]')){b.closest('label').querySelector('input').value=b.dataset.emo;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b))}
+ else if(t.id==='undoBtn')restore();
+ else if(t.closest('[data-sem]'))newSem();
+ else if(t.id==='mgAdd')edit(mg,'')});
+$('#mgSel').addEventListener('change',e=>{mg=e.target.value;renderManage()});
+function renderManage(){const sel=$('#mgSel');sel.innerHTML=Object.entries(SC).map(([k,s])=>`<option value="${k}">${esc(s.pl)} (${s.get().length})</option>`).join('');sel.value=mg;const S=SC[mg];
+ $('#mgAdd').style.display=mg==='profile'?'none':'';
+ $('#mgList').innerHTML=S.get().map(r=>`<div class="row"><span class="emoji-box c-${esc(r.color||'green')}">${ic(r.icon||r.emoji,'gift')}</span><div class="row-main"><div class="rt">${esc(LB(r))}</div><div class="rs">${esc(SB(r))}</div></div>${mg==='pastUnits'?`<button class="btn small" data-restore="${esc(r.id)}"><svg class="i" aria-hidden="true"><use href="#i-undo-2"/></svg> Restore</button>`:''}<button class="x" data-edit="${mg}:${esc(r.id)}" title="Edit"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg></button>${mg==='profile'?'':`<button class="x" data-rm="${mg}:${esc(r.id)}" title="Delete">×</button>`}</div>`).join('')||empty('Nothing here yet. Tap “+ Add new”.')}
+function decorate(){
+ $$('[data-del]').forEach(b=>{if(b.previousElementSibling?.dataset.edit)return;if(!SC[b.dataset.del.split(':')[0]])return;b.insertAdjacentHTML('beforebegin',`<button class="x" data-edit="${esc(b.dataset.del)}" title="Edit"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg></button>`)});
+ const card=(el,k,key)=>{if(el.nextElementSibling?.classList.contains('cardacts'))return;el.insertAdjacentHTML('afterend',`<div class="cardacts"><button class="btn small" data-edit="${k}:${esc(key)}"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> Edit</button><button class="btn small" data-rm="${k}:${esc(key)}"><svg class="i" aria-hidden="true"><use href="#i-trash-2"/></svg> Delete</button></div>`)};
+ $$('[data-slide]').forEach(el=>{const[k,v]=el.dataset.slide.split(':');if(k==='learningGoals'||k==='labProjects')card(el,k,v)});
+ $$('[data-unit-tasks]').forEach(el=>card(el,'units',el.dataset.unitTasks));
+ $$('[data-save-opp]').forEach(el=>card(el,'opportunities',el.dataset.saveOpp));
+ [['#hobbyList','hobbies','+ Add / edit hobbies'],['#careList','care','+ Add / edit care actions'],['#valueChips','values','+ Add / edit values'],['#srcGrid','sources','+ Add / edit sources'],['#patterns','breathing','+ Add / edit patterns'],['#groundList','grounding','+ Add / edit steps'],['#bdayList','occasions','+ Add / edit occasions'],['#moodLog','moodLog','<svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> Mood history'],['#gratList','prompts','<svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg> Gratitude prompts'],['#affirmBox','affirmations','+ Add / edit affirmations'],['.pmr-card','pmr','+ Add / edit steps']].forEach(([q,k,t])=>{const c=$(q);if(c&&!c.nextElementSibling?.dataset.manage)c.insertAdjacentHTML('afterend',`<button class="btn small mg" data-manage="${k}">${t}</button>`)})}
+let dt;new MutationObserver(()=>{clearTimeout(dt);dt=setTimeout(decorate,30)}).observe($('#app'),{childList:true,subtree:true});
+function render(){ensureIds();syncSel();render0();$('#whoPill').textContent=(profile.program||'')+' · '+(profile.term||'');renderManage()}
+ensureIds();
+
+/* ---------- export / reset / auth ---------- */
+$('#btnXml').onclick=()=>{const doc=document.implementation.createDocument('','studentWorkspace');const root=doc.documentElement;for(const[k,v]of Object.entries({...data,...cfg,profile})){if(Array.isArray(v)){const g=doc.createElement(k);v.forEach(it=>{const e=doc.createElement(k.replace(/s$/,'')||'item');if(typeof it==='object')for(const[a,val]of Object.entries(it))e.setAttribute(a,String(val));g.appendChild(e)});root.appendChild(g)}else if(v&&typeof v==='object'){const e=doc.createElement(k);for(const[a,val]of Object.entries(v))e.setAttribute(a,String(val));root.appendChild(e)}}const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(doc)],{type:'application/xml'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fieldnotes-my-data.xml';a.click();URL.revokeObjectURL(a.href);toast('Your data was downloaded.')};
+$('#btnReset').onclick=()=>{if(confirm('Reset all data back to the demo content? Your changes on this device will be lost.')){localStorage.removeItem(KEY);location.reload()}};
+function enter(){$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#todayText').textContent=new Intl.DateTimeFormat('en',{weekday:'long',day:'numeric',month:'long'}).format(today);$('#whoPill').textContent=(profile.program||'Food Science')+' · '+(profile.term||'');$('#avatar').textContent=(profile.name||'F')[0].toUpperCase();render()}
+function leave(){try{sessionStorage.removeItem(AUTH)}catch{}stopBreath(true);pmrStop();quietStop();$('#app').classList.add('hidden');$('#login').classList.remove('hidden');$('#loginPass').value=''}
+$('#btnLogout').onclick=leave;
+$('#loginHint').innerHTML=`Demo access: username <code>${esc(login.username)}</code> · password <code>${esc(login.password)}</code>`;
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();if($('#loginUser').value.trim()===login.username&&$('#loginPass').value===login.password){$('#loginErr').textContent='';try{sessionStorage.setItem(AUTH,'1')}catch{}enter()}else $('#loginErr').textContent='That username or password is not right. Try the demo details below.'});
+let authed=false;try{authed=sessionStorage.getItem(AUTH)==='1'}catch{}
+if(authed)enter();
+})();
+</script>
+</body>
+</html>
